@@ -21,7 +21,6 @@ import {
   Github,
   Linkedin,
   ExternalLink,
-  Sparkles,
   Layers,
   ArrowUpRight,
   TrendingUp,
@@ -231,17 +230,10 @@ export function ResumeSections() {
           1. ABOUT & EDUCATION SECTION (#about)
       ======================================================== */}
       <section id="about" className="scroll-mt-20 py-24 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto">
-        <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-mono text-red-400 mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Profile & Academic Background</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white mb-3">
-            About V Shree Ishitha
+        <div className="max-w-3xl mb-6">
+          <h2 className="text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white">
+            About me
           </h2>
-          <p className="text-lg text-white/70">
-            Computer Science undergraduate at Chandigarh University specializing in software development, AI training, and data accuracy.
-          </p>
         </div>
 
         {/* Professional Summary Box */}

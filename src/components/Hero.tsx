@@ -14,7 +14,7 @@ export function Hero() {
         <p className="text-xl sm:text-2xl text-red-300 font-medium mb-6">
           Software Developer · AI Trainer · Computer Science Undergraduate
         </p>
-        <p className="max-w-2xl border-l-2 border-red-500 pl-5 text-lg sm:text-xl leading-relaxed text-white/85">
+        <p className="max-w-2xl text-lg sm:text-xl leading-relaxed text-white/85">
           Career goal: Build reliable, user-focused software and AI systems by
           applying full-stack development, AI training, and data-quality skills.
         </p>
