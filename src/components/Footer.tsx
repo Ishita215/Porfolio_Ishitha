@@ -11,7 +11,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#09090b] text-white border-t border-white/10 pt-16 pb-12 overflow-hidden">
+    <footer className="relative bg-transparent text-white border-t border-white/10 pt-16 pb-12 overflow-hidden">
       {/* Background glow accent */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-24 bg-red-600/10 blur-3xl pointer-events-none rounded-full" />
 

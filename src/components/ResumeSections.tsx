@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { motion, useScroll, useTransform, type MotionValue } from 'motion/react';
 import {
   GraduationCap,
   BookOpen,
@@ -30,6 +31,116 @@ import { submitContactMessage } from '../services/api';
 
 const CONTACT_EMAIL = 'vsishita215@gmail.com';
 const CONTACT_PHONE = '+91 9390218260';
+const TECHNOLOGIES = [
+  { label: 'React', name: 'React' },
+  { label: 'Node', name: 'Node.js' },
+  { label: 'Express', name: 'Express' },
+  { label: 'Mongo', name: 'MongoDB' },
+  { label: 'JS', name: 'JavaScript' },
+  { label: 'Python', name: 'Python' },
+  { label: 'C++', name: 'C++' },
+  { label: 'API', name: 'REST API' },
+  { label: 'CSS', name: 'CSS' },
+  { label: 'Git', name: 'Git' },
+];
+const ORBIT_MARKS = ['JS', 'C++', 'API', 'DB', 'Py', 'Git'];
+const FEATURED_PROJECTS = [
+  {
+    id: 'anonytalk',
+    number: '01',
+    title: 'AnonyTalk',
+    description: 'An anonymous healing website for mental health.',
+    image: '/assets/image-1796149790620.png',
+    imageAlt: 'AnonyTalk anonymous mental health website homepage',
+  },
+  {
+    id: 'glawbit',
+    number: '02',
+    title: 'Glawbit',
+    description: 'Data Scientist Job Description Audit & Calibration Engine.',
+    image: '/assets/image-1796149869561.png',
+    imageAlt: 'Glawbit Data Scientist Job Description Audit and Calibration Engine',
+  },
+  {
+    id: 'aroma-roots',
+    number: '03',
+    title: 'Aroma Roots',
+    description: 'The Aroma of real roots.',
+    image: '/assets/image-1796150351229.png',
+    imageAlt: 'Aroma Roots homepage featuring spices and herbs',
+  },
+];
+
+type FeaturedProject = (typeof FEATURED_PROJECTS)[number];
+
+function StackedProjectCard({
+  project,
+  index,
+  totalCards,
+  progress,
+}: {
+  project: FeaturedProject;
+  index: number;
+  totalCards: number;
+  progress: MotionValue<number>;
+}) {
+  const targetScale = 1 - (totalCards - 1 - index) * 0.03;
+  const scale = useTransform(progress, [index * 0.25, 1], [1, targetScale]);
+
+  return (
+    <div className="project-stack-slot">
+      <div className="project-stack-sticky" style={{ zIndex: index + 1 }}>
+        <motion.article
+          className="project-stack-card"
+          style={{
+            scale,
+            top: `${index * 28}px`,
+            transformOrigin: 'top center',
+            willChange: 'transform',
+          }}
+        >
+          <header className="project-stack-header">
+            <div className="project-stack-identity">
+              <span className="project-stack-number">{project.number}</span>
+              <div className="project-stack-title-wrap">
+                <span className="project-stack-category">Featured Project</span>
+                <h3 className="project-stack-title">{project.title}</h3>
+              </div>
+            </div>
+          </header>
+
+          <figure className="project-stack-image">
+            <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
+          </figure>
+
+          <p className="project-stack-description">{project.description}</p>
+        </motion.article>
+      </div>
+    </div>
+  );
+}
+
+function ProjectStack() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end'],
+  });
+
+  return (
+    <div ref={containerRef} className="project-stack-container">
+      {FEATURED_PROJECTS.map((project, index) => (
+        <StackedProjectCard
+          key={project.id}
+          project={project}
+          index={index}
+          totalCards={FEATURED_PROJECTS.length}
+          progress={scrollYProgress}
+        />
+      ))}
+    </div>
+  );
+}
 
 export function ResumeSections() {
   // Contact Form State
@@ -115,7 +226,7 @@ export function ResumeSections() {
   };
 
   return (
-    <div className="relative z-10 bg-[#09090b] text-white divide-y divide-white/10">
+    <div className="relative z-10 text-white divide-y divide-white/10">
       {/* ========================================================
           1. ABOUT & EDUCATION SECTION (#about)
       ======================================================== */}
@@ -142,6 +253,66 @@ export function ResumeSections() {
             Computer Science undergraduate with hands-on experience in software development, AI training, code review, data processing, and quality control. Skilled in working with structured data, checking information for accuracy, developing and integrating REST APIs, and collaborating across technical projects. Brings strong written and verbal communication, analytical problem-solving, attention to detail, and a thorough approach to completing work. Interested in applying a technical foundation and an ownership mindset to client account operations, documentation, data accuracy, and stakeholder coordination.
           </p>
         </div>
+
+        <section aria-label="Career introduction" className="px-5 sm:px-8 md:px-12 pb-20 pt-10">
+          <div className="career-orbit-copy">
+            <p className="text-2xl sm:text-3xl font-medium text-white leading-snug">
+              Engineering thoughtful solutions to <span className="text-red-400">real-world problems.</span>
+            </p>
+            <p className="mt-3 text-base sm:text-lg text-white/80">
+              Turning complex ideas into technology people can rely on.
+            </p>
+          </div>
+
+          <div className="career-orbit-scene">
+            <div className="career-tech-cluster" role="list" aria-label="Technologies I work with">
+              {TECHNOLOGIES.map((technology, index) => (
+                <span
+                  key={technology.name}
+                  className="career-tech-chip"
+                  role="listitem"
+                  aria-label={technology.name}
+                  title={technology.name}
+                  style={{ animationDelay: `${index * -0.22}s` }}
+                >
+                  {technology.label}
+                </span>
+              ))}
+            </div>
+
+            <svg className="career-orbit-lines" viewBox="0 0 600 320" preserveAspectRatio="none" aria-hidden="true">
+              <g className="career-connectors">
+                <path d="M190 72 C220 120 270 155 300 220" />
+                <path d="M245 72 C260 125 285 165 300 220" />
+                <path d="M300 72 C300 128 300 170 300 220" />
+                <path d="M355 72 C340 125 315 165 300 220" />
+                <path d="M410 72 C380 120 330 155 300 220" />
+              </g>
+              <g className="career-orbit-ellipses">
+                <ellipse cx="300" cy="225" rx="268" ry="70" />
+                <ellipse cx="300" cy="225" rx="226" ry="59" />
+                <ellipse cx="300" cy="225" rx="178" ry="46" />
+              </g>
+            </svg>
+
+            <div className="career-orbit-hub" aria-label="V Shree Ishitha">
+              <Code2 className="w-8 h-8 text-red-200" />
+              <span>VS</span>
+            </div>
+
+            <ul className="career-orbit-track" aria-label="Orbiting technology markers">
+              {ORBIT_MARKS.map((mark, index) => (
+                <li
+                  key={mark}
+                  className="career-orbit-point"
+                  style={{ '--orbit-angle': `${(index * 360) / ORBIT_MARKS.length}deg` } as React.CSSProperties}
+                >
+                  <span className="career-orbit-badge">{mark}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         {/* Education Timeline */}
         <div className="mb-14">
@@ -216,7 +387,7 @@ export function ResumeSections() {
             ].map((course) => (
               <div
                 key={course}
-                className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 text-center flex flex-col items-center justify-center gap-2"
+                className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 text-left flex flex-col items-start justify-center gap-2"
               >
                 <BookOpen className="w-5 h-5 text-red-400" />
                 <span className="text-xs sm:text-sm font-medium text-white">{course}</span>
@@ -332,125 +503,12 @@ export function ResumeSections() {
       {/* ========================================================
           3. PROJECTS SECTION (#projects)
       ======================================================== */}
-      <section id="projects" className="scroll-mt-20 py-24 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto">
-        <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-mono text-red-400 mb-3">
-            <Code2 className="w-3.5 h-3.5" />
-            <span>Engineering Showcase</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white mb-3">
-            Projects
-          </h2>
-          <p className="text-lg text-white/70">
-            Production-ready full-stack applications with responsive interfaces, REST backends, and persistent databases.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Project 1: ANONYTALK */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-xs font-mono px-3 py-1 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">
-                  Feb 2025 – May 2025
-                </span>
-                <span className="text-xs font-mono text-white/50">Full-Stack App</span>
-              </div>
-
-              <h3 className="text-3xl font-bold font-heading text-white mb-2">
-                ANONYTALK
-              </h3>
-
-              <div className="flex flex-wrap gap-2 mb-6">
-                {['React', 'Node.js', 'Express', 'Firebase'].map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 text-red-300 border border-white/10"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <ul className="space-y-3 text-sm sm:text-base text-white/80 mb-6">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>
-                    Built a full-stack anonymous communication platform for sharing messages and interacting without revealing user identities.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>
-                    Developed responsive React interfaces and integrated REST APIs with a Node.js and Express backend.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>
-                    Implemented Firebase-based data management to store and retrieve user-generated information.
-                  </span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="pt-6 border-t border-white/10 text-xs font-mono text-white/40">
-              Identity-shielded communication · Real-time data
-            </div>
-          </div>
-
-          {/* Project 2: CHATTRIX */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-xs font-mono px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                  Jun 2025 – Sep 2025
-                </span>
-                <span className="text-xs font-mono text-white/50">MERN App</span>
-              </div>
-
-              <h3 className="text-3xl font-bold font-heading text-white mb-2">
-                CHATTRIX
-              </h3>
-
-              <div className="flex flex-wrap gap-2 mb-6">
-                {['React', 'Node.js', 'Express', 'MongoDB'].map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 text-amber-300 border border-white/10"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <ul className="space-y-3 text-sm sm:text-base text-white/80 mb-6">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-                  <span>
-                    Developed a real-time chat application with an interactive web interface and persistent message storage.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-                  <span>
-                    Built RESTful backend services using Node.js and Express and integrated MongoDB for data persistence.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-                  <span>
-                    Developed responsive React components and client-server communication to support a consistent user experience.
-                  </span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="pt-6 border-t border-white/10 text-xs font-mono text-white/40">
-              Low-latency messaging · MongoDB document storage
-            </div>
-          </div>
-        </div>
+      <section id="projects" className="project-stack-section">
+        <h2 className="project-stack-heading">Projects</h2>
+        <p className="project-stack-intro">
+          Three digital experiences spanning mental wellness, job-description analysis, and rooted commerce.
+        </p>
+        <ProjectStack />
       </section>
 
       {/* ========================================================
@@ -470,49 +528,32 @@ export function ResumeSections() {
           </p>
         </div>
 
-        {/* Skill Category 1: Technical Understanding */}
         <div className="mb-14">
           <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-4">
             Technical Understanding
           </div>
           <div className="flex flex-wrap gap-2.5">
             {['Python', 'C++', 'JavaScript', 'React.js', 'Node.js', 'REST APIs', 'CSS', 'Git'].map((skill) => (
-              <span
-                key={skill}
-                className="px-4 py-2 rounded-xl text-sm font-mono bg-white/[0.04] text-white border border-white/10 hover:border-red-400 transition-colors"
-              >
+              <span key={skill} className="px-4 py-2 rounded-xl text-sm font-mono bg-white/[0.04] text-white border border-white/10 hover:border-red-400 transition-colors">
                 {skill}
               </span>
             ))}
           </div>
         </div>
 
-        {/* Skill Category 2: Data and Productivity */}
         <div className="mb-14">
           <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-4">
             Data and Productivity
           </div>
           <div className="flex flex-wrap gap-2.5">
-            {[
-              'Microsoft Excel',
-              'SQL',
-              'Data Analytics',
-              'Exploratory Data Analysis (EDA)',
-              'ETL',
-              'Firebase',
-              'MongoDB',
-            ].map((skill) => (
-              <span
-                key={skill}
-                className="px-4 py-2 rounded-xl text-sm font-mono bg-white/[0.04] text-white/90 border border-white/10 hover:border-amber-400 transition-colors"
-              >
+            {['Microsoft Excel', 'SQL', 'Data Analytics', 'Exploratory Data Analysis (EDA)', 'ETL', 'Firebase', 'MongoDB'].map((skill) => (
+              <span key={skill} className="px-4 py-2 rounded-xl text-sm font-mono bg-white/[0.04] text-white/90 border border-white/10 hover:border-amber-400 transition-colors">
                 {skill}
               </span>
             ))}
           </div>
         </div>
 
-        {/* Skill Category 3: Account Operations-Relevant Skills */}
         <div className="mb-16">
           <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-4">
             Account Operations-Relevant Skills
@@ -528,10 +569,7 @@ export function ResumeSections() {
               'Teamwork',
               'Written and verbal communication',
             ].map((item) => (
-              <div
-                key={item}
-                className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex items-center gap-2.5 text-xs sm:text-sm text-white/80"
-              >
+              <div key={item} className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex items-center gap-2.5 text-xs sm:text-sm text-white/80">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>{item}</span>
               </div>
@@ -797,12 +835,12 @@ export function ResumeSections() {
             </p>
 
             {successMessage ? (
-              <div className="p-8 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-center space-y-4 my-6">
-                <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
+              <div className="p-8 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-left space-y-4 my-6">
+                <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-0">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <h4 className="text-xl font-bold text-white">Message Received!</h4>
-                <p className="text-sm text-white/80 max-w-md mx-auto leading-relaxed">
+                <p className="text-sm text-white/80 max-w-md mx-0 leading-relaxed">
                   {successMessage}
                 </p>
                 <button
