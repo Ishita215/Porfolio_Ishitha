@@ -23,7 +23,7 @@ body {
   margin-top: -2.5rem;
   padding: 5rem 1.25rem 4rem;
   border-radius: 2.5rem 2.5rem 0 0;
-  background: #0c0c0c;
+  background: transparent;
   color: #d7e2ea;
   overflow: clip;
 }
@@ -54,27 +54,15 @@ body {
   width: 100%;
   max-width: 75rem;
   margin: 0 auto;
-}
-
-.project-stack-slot {
-  height: 120vh;
-  height: 120svh;
-}
-
-.project-stack-slot:not(:last-child) {
-  margin-bottom: -90vh;
-  margin-bottom: -90svh;
-}
-
-.project-stack-sticky {
-  position: sticky;
-  top: 6rem;
+  padding-bottom: 24vh;
+  padding-bottom: 24svh;
 }
 
 .project-stack-card {
-  position: relative;
+  position: sticky;
+  top: 6rem;
   display: flex;
-  height: clamp(29rem, 72svh, 48rem);
+  height: clamp(29rem, 70svh, 48rem);
   flex-direction: column;
   gap: 1rem;
   padding: 1rem;
@@ -82,6 +70,11 @@ body {
   border-radius: 2.5rem;
   background: #0c0c0c;
   box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, 0.42);
+}
+
+.project-stack-spacer {
+  height: 90vh;
+  height: 90svh;
 }
 
 .project-stack-header {

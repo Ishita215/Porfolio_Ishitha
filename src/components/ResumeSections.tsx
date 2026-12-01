@@ -85,38 +85,38 @@ function StackedProjectCard({
   progress: MotionValue<number>;
 }) {
   const targetScale = 1 - (totalCards - 1 - index) * 0.03;
-  const scale = useTransform(progress, [index * 0.25, 1], [1, targetScale]);
+  const scale = useTransform(progress, [index / totalCards, (index + 1) / totalCards], [1, targetScale]);
 
   return (
-    <div className="project-stack-slot">
-      <div className="project-stack-sticky" style={{ zIndex: index + 1 }}>
-        <motion.article
-          className="project-stack-card"
-          style={{
-            scale,
-            top: `${index * 28}px`,
-            transformOrigin: 'top center',
-            willChange: 'transform',
-          }}
-        >
-          <header className="project-stack-header">
-            <div className="project-stack-identity">
-              <span className="project-stack-number">{project.number}</span>
-              <div className="project-stack-title-wrap">
-                <span className="project-stack-category">Featured Project</span>
-                <h3 className="project-stack-title">{project.title}</h3>
-              </div>
+    <>
+      <motion.article
+        className="project-stack-card"
+        style={{
+          scale,
+          top: `calc(6rem + ${index * 28}px)`,
+          zIndex: index + 1,
+          transformOrigin: 'top center',
+          willChange: 'transform',
+        }}
+      >
+        <header className="project-stack-header">
+          <div className="project-stack-identity">
+            <span className="project-stack-number">{project.number}</span>
+            <div className="project-stack-title-wrap">
+              <span className="project-stack-category">Featured Project</span>
+              <h3 className="project-stack-title">{project.title}</h3>
             </div>
-          </header>
+          </div>
+        </header>
 
-          <figure className="project-stack-image">
-            <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
-          </figure>
+        <figure className="project-stack-image">
+          <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
+        </figure>
 
-          <p className="project-stack-description">{project.description}</p>
-        </motion.article>
-      </div>
-    </div>
+        <p className="project-stack-description">{project.description}</p>
+      </motion.article>
+      {index < totalCards - 1 && <div className="project-stack-spacer" aria-hidden="true" />}
+    </>
   );
 }
 
