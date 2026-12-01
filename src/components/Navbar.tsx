@@ -24,12 +24,11 @@ export function Navbar() {
       setScrolled(window.scrollY > 40);
 
       const sectionIds = ['top', 'about', 'experience', 'projects', 'skills', 'leadership', 'contact'];
-      const scrollPosition = window.scrollY + 160;
 
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const id = sectionIds[i];
         const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollPosition) {
+        if (el && el.getBoundingClientRect().top <= 160) {
           setActiveSection(id);
           break;
         }

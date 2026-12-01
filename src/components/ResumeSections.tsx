@@ -9,7 +9,6 @@ import {
   Cpu,
   ShieldCheck,
   Award,
-  Trophy,
   Mail,
   Phone,
   MapPin,
@@ -27,6 +26,7 @@ import {
   FileCheck2,
 } from 'lucide-react';
 import { submitContactMessage } from '../services/api';
+import { LeadershipJourney } from './LeadershipJourney';
 
 const CONTACT_EMAIL = 'vsishita215@gmail.com';
 const CONTACT_PHONE = '+91 9390218260';
@@ -227,24 +227,9 @@ export function ResumeSections() {
   return (
     <div className="relative z-10 text-white divide-y divide-white/10">
       {/* ========================================================
-          1. ABOUT & EDUCATION SECTION (#about)
+          1. CAREER INTRODUCTION & EDUCATION SECTION
       ======================================================== */}
-      <section id="about" className="scroll-mt-20 py-24 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto">
-        <div className="max-w-3xl mb-6">
-          <h2 className="text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white">
-            About me
-          </h2>
-        </div>
-
-        {/* Professional Summary Box */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-white/[0.03] border border-white/10 mb-12">
-          <h3 className="text-xl font-bold font-heading text-white mb-4">
-            Professional Summary
-          </h3>
-          <p className="text-white/80 leading-relaxed text-base sm:text-lg">
-            Computer Science undergraduate with hands-on experience in software development, AI training, code review, data processing, and quality control. Skilled in working with structured data, checking information for accuracy, developing and integrating REST APIs, and collaborating across technical projects. Brings strong written and verbal communication, analytical problem-solving, attention to detail, and a thorough approach to completing work. Interested in applying a technical foundation and an ownership mindset to client account operations, documentation, data accuracy, and stakeholder coordination.
-          </p>
-        </div>
+      <section className="pb-24 pt-4 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto">
 
         <section aria-label="Career introduction" className="px-5 sm:px-8 md:px-12 pb-20 pt-10">
           <div className="career-orbit-copy">
@@ -281,9 +266,12 @@ export function ResumeSections() {
                 <path d="M410 72 C380 120 330 155 300 220" />
               </g>
               <g className="career-orbit-ellipses">
-                <ellipse cx="300" cy="225" rx="268" ry="70" />
-                <ellipse cx="300" cy="225" rx="226" ry="59" />
-                <ellipse cx="300" cy="225" rx="178" ry="46" />
+                <ellipse className="career-orbit-ring career-orbit-ring-1" cx="300" cy="225" rx="268" ry="70" />
+                <ellipse className="career-orbit-ring career-orbit-ring-2" cx="300" cy="225" rx="226" ry="59" />
+                <ellipse className="career-orbit-ring career-orbit-ring-3" cx="300" cy="225" rx="178" ry="46" />
+                <ellipse className="career-orbit-pulse career-orbit-pulse-1" pathLength="100" cx="300" cy="225" rx="268" ry="70" />
+                <ellipse className="career-orbit-pulse career-orbit-pulse-2" pathLength="100" cx="300" cy="225" rx="226" ry="59" />
+                <ellipse className="career-orbit-pulse career-orbit-pulse-3" pathLength="100" cx="300" cy="225" rx="178" ry="46" />
               </g>
             </svg>
 
@@ -307,7 +295,7 @@ export function ResumeSections() {
         </section>
 
         {/* Education Timeline */}
-        <div className="mb-14">
+        <div>
           <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-6">
             Educational Background
           </div>
@@ -361,30 +349,6 @@ export function ResumeSections() {
                 <span>Foundational Computing</span>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Relevant Coursework */}
-        <div>
-          <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-6">
-            Relevant Coursework
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            {[
-              'Data Structures & Algorithms',
-              'Database Management Systems',
-              'Computer Networks',
-              'Cloud Computing',
-              'Software Engineering',
-            ].map((course) => (
-              <div
-                key={course}
-                className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 text-left flex flex-col items-start justify-center gap-2"
-              >
-                <BookOpen className="w-5 h-5 text-red-400" />
-                <span className="text-xs sm:text-sm font-medium text-white">{course}</span>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -569,6 +533,30 @@ export function ResumeSections() {
           </div>
         </div>
 
+        {/* Relevant Coursework */}
+        <div className="mb-16">
+          <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-6">
+            Relevant Coursework
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {[
+              'Data Structures & Algorithms',
+              'Database Management Systems',
+              'Computer Networks',
+              'Cloud Computing',
+              'Software Engineering',
+            ].map((course) => (
+              <div
+                key={course}
+                className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 text-left flex flex-col items-start justify-center gap-2"
+              >
+                <BookOpen className="w-5 h-5 text-red-400" />
+                <span className="text-xs sm:text-sm font-medium text-white">{course}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Certifications Sub-section */}
         <div>
           <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-6">
@@ -619,85 +607,7 @@ export function ResumeSections() {
       {/* ========================================================
           5. LEADERSHIP & ACHIEVEMENTS SECTION (#leadership)
       ======================================================== */}
-      <section id="leadership" className="scroll-mt-20 py-24 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto">
-        <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-mono text-red-400 mb-3">
-            <Trophy className="w-3.5 h-3.5" />
-            <span>Honors & Leadership</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white mb-3">
-            Leadership and Achievements
-          </h2>
-          <p className="text-lg text-white/70">
-            Student leadership governance, club operations, and competitive engineering hackathons.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Item 1 */}
-          <div className="p-8 rounded-3xl bg-white/[0.03] border border-white/10 flex flex-col justify-between">
-            <div>
-              <div className="text-xs font-mono uppercase text-red-400 mb-2">
-                Executive Student Leadership
-              </div>
-              <h3 className="text-xl font-bold font-heading text-white mb-3">
-                Chairperson, Computer Society
-              </h3>
-              <div className="text-sm font-medium text-white/80 mb-3">
-                IEEE Chandigarh University Student Branch
-              </div>
-              <p className="text-sm text-white/70 leading-relaxed">
-                Held a student leadership position involving collaboration and communication within the student branch. Directed technical initiatives and community building.
-              </p>
-            </div>
-            <div className="pt-4 mt-6 border-t border-white/10 text-xs font-mono text-white/40">
-              IEEE Student Branch
-            </div>
-          </div>
-
-          {/* Item 2 */}
-          <div className="p-8 rounded-3xl bg-white/[0.03] border border-white/10 flex flex-col justify-between">
-            <div>
-              <div className="text-xs font-mono uppercase text-amber-400 mb-2">
-                Club Administration
-              </div>
-              <h3 className="text-xl font-bold font-heading text-white mb-3">
-                Secretary
-              </h3>
-              <div className="text-sm font-medium text-white/80 mb-3">
-                Sci-Fi Innovation Club, Chandigarh University
-              </div>
-              <p className="text-sm text-white/70 leading-relaxed">
-                Spearheaded club management, workshops, student technology showcases, and cross-disciplinary innovation projects across the campus.
-              </p>
-            </div>
-            <div className="pt-4 mt-6 border-t border-white/10 text-xs font-mono text-white/40">
-              Chandigarh University
-            </div>
-          </div>
-
-          {/* Item 3 */}
-          <div className="p-8 rounded-3xl bg-white/[0.03] border border-white/10 flex flex-col justify-between">
-            <div>
-              <div className="text-xs font-mono uppercase text-emerald-400 mb-2">
-                Hackathon Milestone
-              </div>
-              <h3 className="text-xl font-bold font-heading text-white mb-3">
-                Technothon 2023
-              </h3>
-              <div className="text-sm font-medium text-white/80 mb-3">
-                Finalist among 500+ teams
-              </div>
-              <p className="text-sm text-white/70 leading-relaxed">
-                Selected as a finalist out of more than 500 competing engineering teams for rapid technical prototyping, innovation, and software problem-solving.
-              </p>
-            </div>
-            <div className="pt-4 mt-6 border-t border-white/10 text-xs font-mono text-white/40">
-              Competitive Hackathon
-            </div>
-          </div>
-        </div>
-      </section>
+      <LeadershipJourney />
 
       {/* ========================================================
           6. CONTACT SECTION (#contact)

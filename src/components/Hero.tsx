@@ -11,12 +11,8 @@ export function Hero() {
         <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold font-heading leading-tight text-white mb-5">
           V Shree Ishitha
         </h1>
-        <p className="text-xl sm:text-2xl text-red-300 font-medium mb-6">
+        <p className="text-xl sm:text-2xl text-red-300 font-medium">
           Software Developer · AI Trainer · Computer Science Undergraduate
-        </p>
-        <p className="max-w-2xl text-lg sm:text-xl leading-relaxed text-white/85">
-          Career goal: Build reliable, user-focused software and AI systems by
-          applying full-stack development, AI training, and data-quality skills.
         </p>
       </div>
     </section>
