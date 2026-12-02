@@ -94,7 +94,7 @@ export function About() {
             </h2>
             <div className="space-y-4 text-white/80 leading-relaxed text-base">
               <p>
-                I am a Computer Science undergraduate with hands-on experience in software development, AI training, code review, data processing, and quality control. Skilled in working with structured data, checking information for accuracy, developing and integrating REST APIs, and collaborating across technical projects.
+                Hi, I am Ishitha, a Computer Science undergraduate with hands-on experience in software development, AI training, code review, data processing, and quality control. Skilled in working with structured data, checking information for accuracy, developing and integrating REST APIs, and collaborating across technical projects.
               </p>
               <p>
                 My background brings strong written and verbal communication, analytical problem-solving, attention to detail, and a thorough approach to completing work. I take pride in understanding system requirements deeply and ensuring that every component—from client-side rendering to backend database persistence—operates smoothly.

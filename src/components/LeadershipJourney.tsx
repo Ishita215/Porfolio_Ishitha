@@ -7,7 +7,6 @@ import {
   useTransform,
   type MotionValue,
 } from 'motion/react';
-import { Trophy } from 'lucide-react';
 
 interface Milestone {
   step: string;
@@ -160,10 +159,6 @@ export function LeadershipJourney() {
         className="scroll-mt-20 py-24 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto"
       >
         <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-mono text-red-400 mb-3">
-            <Trophy className="w-3.5 h-3.5" />
-            <span>Honors & Leadership</span>
-          </div>
           <h2 className="text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white mb-3">
             Leadership and Achievements
           </h2>
@@ -195,10 +190,6 @@ export function LeadershipJourney() {
       {/* Desktop Sticky Scroll-Triggered 3-Step Journey */}
       <div className="hidden md:flex sticky top-0 min-h-screen flex-col justify-center py-24 px-8 md:px-12 max-w-7xl mx-auto">
         <div className="max-w-3xl mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-mono text-red-400 mb-3">
-            <Trophy className="w-3.5 h-3.5" />
-            <span>Honors & Leadership</span>
-          </div>
           <h2 className="text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white mb-3">
             Leadership and Achievements
           </h2>
@@ -246,10 +237,6 @@ export function LeadershipJourney() {
       {/* Mobile Vertical Journey Timeline */}
       <div className="md:hidden py-24 px-5 sm:px-8 max-w-7xl mx-auto">
         <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-mono text-red-400 mb-3">
-            <Trophy className="w-3.5 h-3.5" />
-            <span>Honors & Leadership</span>
-          </div>
           <h2 className="text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white mb-3">
             Leadership and Achievements
           </h2>

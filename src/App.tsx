@@ -41,7 +41,7 @@ export default function App() {
           <RocketTransition />
         </div>
 
-        <div ref={resumeRef} className="relative z-10 text-left">
+        <div ref={resumeRef} className="relative z-10 bg-[#75140c] text-left">
           {/* Slide-Down Extended Webpage with all Resume Details */}
           <ResumeSections />
 

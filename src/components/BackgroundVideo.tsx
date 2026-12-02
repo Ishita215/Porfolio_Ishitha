@@ -89,7 +89,7 @@ export function BackgroundVideo() {
       onSeeked={handleSeeked}
       onLoadedMetadata={handleLoadedMetadata}
       aria-hidden="true"
-      className="fixed inset-0 z-0 w-full h-full object-cover object-[70%_center] bg-[#8b0b12]"
+      className="fixed inset-0 z-0 w-full h-full object-cover object-[70%_center] bg-black"
     />
   );
 }

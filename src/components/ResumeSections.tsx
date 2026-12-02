@@ -1,12 +1,10 @@
-import { useRef, useState } from 'react';
-import { motion, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView, useScroll, useTransform, type MotionValue } from 'motion/react';
 import {
   GraduationCap,
   BookOpen,
-  Briefcase,
   Code2,
   Database,
-  Cpu,
   ShieldCheck,
   Award,
   Mail,
@@ -141,7 +139,71 @@ function ProjectStack() {
   );
 }
 
+function useViewportReveal<T extends HTMLElement>(amount = 0.1) {
+  const ref = useRef<T>(null);
+  const inView = useInView(ref, { once: false, amount });
+  return { ref, inView };
+}
+
+function CountUp({
+  active,
+  to,
+  prefix = '',
+  suffix = '',
+  delay = 900,
+  duration = 1400,
+}: {
+  active: boolean;
+  to: number;
+  prefix?: string;
+  suffix?: string;
+  delay?: number;
+  duration?: number;
+}) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!active) {
+      setCount(0);
+      return;
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCount(to);
+      return;
+    }
+
+    let frame = 0;
+    const timer = window.setTimeout(() => {
+      const start = performance.now();
+      const tick = (now: number) => {
+        const progress = Math.min((now - start) / duration, 1);
+        setCount(Math.round(to * (1 - Math.pow(1 - progress, 3))));
+        if (progress < 1) frame = window.requestAnimationFrame(tick);
+      };
+      frame = window.requestAnimationFrame(tick);
+    }, delay);
+
+    return () => {
+      window.clearTimeout(timer);
+      window.cancelAnimationFrame(frame);
+    };
+  }, [active, to, delay, duration]);
+
+  return <span>{prefix}{active ? count : 0}{suffix}</span>;
+}
+
 export function ResumeSections() {
+  const experienceGlowReveal = useViewportReveal<HTMLDivElement>(0.01);
+  const experienceHeaderReveal = useViewportReveal<HTMLDivElement>(0.01);
+  const experienceCardReveal = useViewportReveal<HTMLDivElement>();
+  const skillsHeaderReveal = useViewportReveal<HTMLDivElement>();
+  const technicalSkillsReveal = useViewportReveal<HTMLDivElement>();
+  const dataSkillsReveal = useViewportReveal<HTMLDivElement>();
+  const operationsSkillsReveal = useViewportReveal<HTMLDivElement>();
+  const courseworkReveal = useViewportReveal<HTMLDivElement>();
+  const certificationsReveal = useViewportReveal<HTMLDivElement>();
+
   // Contact Form State
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -295,57 +357,59 @@ export function ResumeSections() {
         </section>
 
         {/* Education Timeline */}
-        <div>
-          <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-6">
+        <div className="mb-20">
+          <div className="mb-6">
+            <h2 className="text-2xl sm:text-3xl font-bold font-heading tracking-tight">
             Educational Background
+            </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
             {/* Chandigarh University */}
-            <div className="p-8 rounded-3xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
+            <div className="p-6 sm:p-8 rounded-2xl bg-white/5 border border-white/15 border-t-2 border-t-red-300/70 shadow-[0_20px_60px_rgba(0,0,0,0.2)] flex flex-col justify-between transition-colors hover:border-white/25">
               <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-xs font-mono px-3 py-1 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wide px-3 py-1.5 rounded-full bg-red-400/10 text-red-200 border border-red-300/20">
                     Aug 2023 – Jun 2027
                   </span>
-                  <span className="text-xs font-mono text-white/50">Degree</span>
+                  <span className="text-xs font-mono uppercase tracking-widest text-white/50">Degree</span>
                 </div>
-                <h4 className="text-2xl font-bold font-heading text-white mb-1">
+                <h3 className="text-2xl font-bold font-heading mb-2">
                   Chandigarh University
-                </h4>
-                <div className="text-base text-red-400 font-medium mb-4">
+                </h3>
+                <div className="text-base text-red-200 font-semibold mb-4">
                   B.E. In Computer Science
                 </div>
-                <p className="text-sm text-white/70 leading-relaxed">
+                <p className="text-sm text-white/75 leading-relaxed">
                   Focusing on core engineering fundamentals, data structures, cloud platforms, database systems, and active campus leadership in IEEE and Sci-Fi innovation chapters.
                 </p>
               </div>
-              <div className="pt-6 mt-6 border-t border-white/10 flex items-center gap-2 text-xs font-mono text-white/50">
-                <GraduationCap className="w-4 h-4 text-white/60" />
+              <div className="pt-5 mt-6 border-t border-white/10 flex items-center gap-2 text-xs font-mono uppercase tracking-wide text-white/55">
+                <GraduationCap className="w-4 h-4 text-red-200/80" />
                 <span>Undergraduate Engineering</span>
               </div>
             </div>
 
             {/* Kendriya Vidyalaya */}
-            <div className="p-8 rounded-3xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
+            <div className="p-6 sm:p-8 rounded-2xl bg-white/5 border border-white/15 border-t-2 border-t-white/30 shadow-[0_20px_60px_rgba(0,0,0,0.2)] flex flex-col justify-between transition-colors hover:border-white/25">
               <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-xs font-mono px-3 py-1 rounded-full bg-white/10 text-white/80 border border-white/15">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wide px-3 py-1.5 rounded-full bg-white/8 text-white/85 border border-white/15">
                     Apr 2021 – May 2023
                   </span>
-                  <span className="text-xs font-mono text-white/50">Secondary</span>
+                  <span className="text-xs font-mono uppercase tracking-widest text-white/50">Secondary</span>
                 </div>
-                <h4 className="text-2xl font-bold font-heading text-white mb-1">
+                <h3 className="text-2xl font-bold font-heading mb-2">
                   Kendriya Vidyalaya
-                </h4>
-                <div className="text-base text-white/80 font-medium mb-4">
+                </h3>
+                <div className="text-base text-white/85 font-semibold mb-4">
                   Senior Secondary – PCM with Computer Science
                 </div>
                 <p className="text-sm text-white/70 leading-relaxed">
                   Rigorous foundational curriculum in Physics, Chemistry, Mathematics, and Computer Science with high academic standing.
                 </p>
               </div>
-              <div className="pt-6 mt-6 border-t border-white/10 flex items-center gap-2 text-xs font-mono text-white/50">
-                <GraduationCap className="w-4 h-4 text-white/60" />
+              <div className="pt-5 mt-6 border-t border-white/10 flex items-center gap-2 text-xs font-mono uppercase tracking-wide text-white/55">
+                <GraduationCap className="w-4 h-4 text-white/70" />
                 <span>Foundational Computing</span>
               </div>
             </div>
@@ -356,84 +420,86 @@ export function ResumeSections() {
       {/* ========================================================
           2. EXPERIENCE SECTION (#experience)
       ======================================================== */}
-      <section id="experience" className="scroll-mt-20 py-24 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto">
-        <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-mono text-red-400 mb-3">
-            <Briefcase className="w-3.5 h-3.5" />
-            <span>Professional Career</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white mb-3">
-            Experience
-          </h2>
-          <p className="text-lg text-white/70">
-            Real-world software development, AI model training inputs, code review, and quality control.
-          </p>
+      <section id="experience" className="relative scroll-mt-20 py-24 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto overflow-hidden">
+        <div ref={experienceGlowReveal.ref} data-in={experienceGlowReveal.inView} className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div className="ex-glow" />
         </div>
 
-        {/* Invisible Technologies Role Card */}
-        <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-b from-white/[0.04] to-transparent border border-white/10 shadow-2xl">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/10">
-            <div>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono uppercase px-3 py-1 rounded-full bg-red-500/15 text-red-400 border border-red-500/25">
-                  Remote
-                </span>
-                <span className="text-xs font-mono text-white/50">
-                  Mar 2026 – Aug 2026
-                </span>
-              </div>
-              <h3 className="text-3xl sm:text-4xl font-bold font-heading text-white">
-                Invisible Technologies
-              </h3>
-              <div className="text-lg text-red-400 font-medium mt-1">
-                AI Trainer – Software Development
-              </div>
+        <div className="relative z-10">
+          <div ref={experienceHeaderReveal.ref} data-in={experienceHeaderReveal.inView} className="max-w-3xl mb-12">
+            <div className="ex-mask">
+              <h2 className="ex-title text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white mb-3">
+                Experience
+              </h2>
             </div>
-
-            {/* Impact Metric Badge */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-4 shrink-0">
-              <div className="text-3xl sm:text-4xl font-bold font-heading text-emerald-400">
-                +80%
-              </div>
-              <div className="text-xs font-mono text-white/80 max-w-[140px] leading-snug">
-                Reported increase in user engagement for AI deployment
-              </div>
-            </div>
+            <p className="ex-sub text-lg text-white/70">
+              Real-world software development, AI model training inputs, code review, and quality control.
+            </p>
           </div>
 
-          {/* Bullets directly from resume */}
-          <div className="py-8 border-b border-white/10">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-white/50 mb-4 font-semibold">
-              Key Responsibilities & Achievements
-            </h4>
-            <ul className="space-y-4 text-base text-white/85">
-              <li className="flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-                <span>
-                  Wrote and reviewed Python, JavaScript, and C++ code for data processing and tool scripts, working carefully with technical requirements and structured information.
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-                <span>
-                  Applied quality-control checks to identify data inaccuracies and improve the reliability of model-training inputs.
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-                <span>
-                  Contributed to an AI deployment reported to have increased user engagement by 80%.
-                </span>
-              </li>
+          <div
+            ref={experienceCardReveal.ref}
+            data-in={experienceCardReveal.inView}
+            className="ex-card rounded-[2.5rem] bg-white/[0.05] border border-white/10 p-8 sm:p-12 lg:p-16"
+          >
+            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
+              <div>
+                <div className="flex items-center gap-4 mb-4">
+                  <span
+                    style={{ '--d': 200 } as React.CSSProperties}
+                    className="ex-pop text-xs font-mono uppercase px-4 py-2 rounded-full bg-red-500/10 text-[#ff6f61] border border-red-400/30"
+                  >
+                    Remote
+                  </span>
+                  <span style={{ '--d': 350 } as React.CSSProperties} className="ex-up text-sm font-mono text-white/60">
+                    Mar 2026 – Aug 2026
+                  </span>
+                </div>
+
+                <div className="ex-mask">
+                  <h3 className="ex-company text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white/85">
+                    Invisible Technologies
+                  </h3>
+                </div>
+                <p className="ex-role text-xl sm:text-2xl text-[#ff6f61] mt-2">
+                  AI Trainer – Software Development
+                </p>
+              </div>
+
+              <div className="ex-stat flex items-center gap-4 rounded-3xl bg-emerald-900/20 border border-emerald-400/20 px-6 py-5 self-start">
+                <div className="text-4xl sm:text-5xl font-bold font-heading text-emerald-400 tabular-nums">
+                  <CountUp active={experienceCardReveal.inView} to={80} prefix="+" suffix="%" />
+                </div>
+                <p className="max-w-[11rem] text-xs font-mono text-white/70 leading-relaxed">
+                  Reported increase in user engagement for AI deployment
+                </p>
+              </div>
+            </div>
+
+            <div style={{ '--d': 900 } as React.CSSProperties} className="ex-line h-px bg-white/10 my-10" />
+
+            <div className="ex-label text-xs font-mono uppercase font-semibold text-white/50 mb-6">
+              Key Responsibilities &amp; Achievements
+            </div>
+            <ul className="space-y-5">
+              {[
+                'Wrote and reviewed Python, JavaScript, and C++ code for data processing and tool scripts, working carefully with technical requirements and structured information.',
+                'Applied quality-control checks to identify data inaccuracies and improve the reliability of model-training inputs.',
+                'Contributed to an AI deployment reported to have increased user engagement by 80%.',
+              ].map((highlight, index) => (
+                <li key={highlight} style={{ '--i': index } as React.CSSProperties} className="ex-bullet flex items-start gap-4">
+                  <CheckCircle2 className="ex-draw w-6 h-6 flex-none mt-0.5 text-[#ff6f61]" />
+                  <span className="text-lg text-white/90 leading-relaxed">{highlight}</span>
+                </li>
+              ))}
             </ul>
-          </div>
 
-          {/* Skills Breakdown */}
-          <div className="pt-6">
-            <div className="text-xs font-mono uppercase tracking-wider text-white/50 mb-3 font-semibold">
-              Core Skills & Tools
+            <div style={{ '--d': 1200 } as React.CSSProperties} className="ex-line h-px bg-white/10 my-10" />
+
+            <div className="ex-label text-xs font-mono uppercase font-semibold text-white/50 mb-5">
+              Core Skills &amp; Tools
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-3">
               {[
                 'Python',
                 'JavaScript',
@@ -443,10 +509,11 @@ export function ResumeSections() {
                 'Model-Training Inputs',
                 'Tool Scripting',
                 'Structured Information',
-              ].map((skill) => (
+              ].map((skill, index) => (
                 <span
                   key={skill}
-                  className="px-3 py-1 rounded-full text-xs font-mono bg-white/5 text-white/80 border border-white/10"
+                  style={{ '--i': index } as React.CSSProperties}
+                  className="ex-chip text-sm font-mono px-5 py-2.5 rounded-full bg-white/[0.05] border border-white/10 text-white/80"
                 >
                   {skill}
                 </span>
@@ -471,46 +538,59 @@ export function ResumeSections() {
           4. SKILLS & CERTIFICATIONS SECTION (#skills)
       ======================================================== */}
       <section id="skills" className="scroll-mt-20 py-24 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto">
-        <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-mono text-red-400 mb-3">
-            <Cpu className="w-3.5 h-3.5" />
-            <span>Technical Capabilities</span>
+        <div
+          ref={skillsHeaderReveal.ref}
+          data-in={skillsHeaderReveal.inView}
+          className="relative isolate overflow-hidden max-w-3xl mb-12"
+        >
+          <div className="sk-glow" aria-hidden="true" />
+          <div className="relative z-10">
+            <div className="sk-mask">
+              <h2 className="sk-title text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white mb-3">
+                Skills & Certifications
+              </h2>
+            </div>
+            <p className="sk-sub text-lg text-white/70">
+              Technical competencies, data handling proficiency, account operations, and industry credentials.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white mb-3">
-            Skills & Certifications
-          </h2>
-          <p className="text-lg text-white/70">
-            Technical competencies, data handling proficiency, account operations, and industry credentials.
-          </p>
         </div>
 
-        <div className="mb-14">
+        <div ref={technicalSkillsReveal.ref} data-in={technicalSkillsReveal.inView} className="mb-14">
           <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-4">
             Technical Understanding
           </div>
           <div className="flex flex-wrap gap-2.5">
-            {['Python', 'C++', 'JavaScript', 'React.js', 'Node.js', 'REST APIs', 'CSS', 'Git'].map((skill) => (
-              <span key={skill} className="px-4 py-2 rounded-xl text-sm font-mono bg-white/[0.04] text-white border border-white/10 hover:border-red-400 transition-colors">
+            {['Python', 'C++', 'JavaScript', 'React.js', 'Node.js', 'REST APIs', 'CSS', 'Git'].map((skill, index) => (
+              <span
+                key={skill}
+                className="sk-pop inline-flex px-4 py-2 rounded-xl text-sm font-mono bg-white/[0.04] text-white border border-white/10 hover:border-red-400 transition-colors"
+                style={{ '--i': index } as React.CSSProperties}
+              >
                 {skill}
               </span>
             ))}
           </div>
         </div>
 
-        <div className="mb-14">
+        <div ref={dataSkillsReveal.ref} data-in={dataSkillsReveal.inView} className="mb-14">
           <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-4">
             Data and Productivity
           </div>
           <div className="flex flex-wrap gap-2.5">
-            {['Microsoft Excel', 'SQL', 'Data Analytics', 'Exploratory Data Analysis (EDA)', 'ETL', 'Firebase', 'MongoDB'].map((skill) => (
-              <span key={skill} className="px-4 py-2 rounded-xl text-sm font-mono bg-white/[0.04] text-white/90 border border-white/10 hover:border-amber-400 transition-colors">
+            {['Microsoft Excel', 'SQL', 'Data Analytics', 'Exploratory Data Analysis (EDA)', 'ETL', 'Firebase', 'MongoDB'].map((skill, index) => (
+              <span
+                key={skill}
+                className="sk-rise inline-flex px-4 py-2 rounded-xl text-sm font-mono bg-white/[0.04] text-white/90 border border-white/10 hover:border-amber-400 transition-colors"
+                style={{ '--i': index } as React.CSSProperties}
+              >
                 {skill}
               </span>
             ))}
           </div>
         </div>
 
-        <div className="mb-16">
+        <div ref={operationsSkillsReveal.ref} data-in={operationsSkillsReveal.inView} className="mb-16">
           <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-4">
             Account Operations-Relevant Skills
           </div>
@@ -524,9 +604,13 @@ export function ResumeSections() {
               'Task ownership',
               'Teamwork',
               'Written and verbal communication',
-            ].map((item) => (
-              <div key={item} className="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex items-center gap-2.5 text-xs sm:text-sm text-white/80">
-                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+            ].map((item, index) => (
+              <div
+                key={item}
+                className="sk-rise p-4 rounded-xl bg-white/[0.02] border border-white/5 flex items-center gap-2.5 text-xs sm:text-sm text-white/80"
+                style={{ '--i': index } as React.CSSProperties}
+              >
+                <ShieldCheck className="sk-draw w-4 h-4 text-emerald-400 shrink-0" />
                 <span>{item}</span>
               </div>
             ))}
@@ -534,7 +618,7 @@ export function ResumeSections() {
         </div>
 
         {/* Relevant Coursework */}
-        <div className="mb-16">
+        <div ref={courseworkReveal.ref} data-in={courseworkReveal.inView} className="mb-16">
           <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-6">
             Relevant Coursework
           </div>
@@ -545,12 +629,13 @@ export function ResumeSections() {
               'Computer Networks',
               'Cloud Computing',
               'Software Engineering',
-            ].map((course) => (
+            ].map((course, index) => (
               <div
                 key={course}
-                className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 text-left flex flex-col items-start justify-center gap-2"
+                className="sk-rise p-4 rounded-2xl bg-white/[0.02] border border-white/10 text-left flex flex-col items-start justify-center gap-2"
+                style={{ '--i': index } as React.CSSProperties}
               >
-                <BookOpen className="w-5 h-5 text-red-400" />
+                <BookOpen className="sk-draw w-5 h-5 text-red-400" />
                 <span className="text-xs sm:text-sm font-medium text-white">{course}</span>
               </div>
             ))}
@@ -558,7 +643,7 @@ export function ResumeSections() {
         </div>
 
         {/* Certifications Sub-section */}
-        <div>
+        <div ref={certificationsReveal.ref} data-in={certificationsReveal.inView}>
           <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-6">
             Certifications
           </div>
@@ -568,28 +653,39 @@ export function ResumeSections() {
                 title: 'AI Agents and Agentic AI with Python and Generative AI',
                 issuer: 'Coursera',
                 badge: 'Agentic AI & LLMs',
+                href: '/assets/certificate-ai-agents.png',
               },
               {
                 title: 'Spring and Angular Full Stack Developer',
                 issuer: 'Infosys Springboard',
                 badge: 'Full Stack Development',
+                href: '/assets/certificate-spring-angular.png',
               },
               {
-                title: 'Python Fundamentals Using Python',
+                title: 'Programming Fundamentals using Python - Part 1',
                 issuer: 'Infosys',
                 badge: 'Programming Core',
+                href: '/assets/certificate-python-fundamentals.png',
               },
-            ].map((cert) => (
-              <div
-                key={cert.title}
-                className="p-6 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col justify-between"
-              >
+            ].map((cert, index) => (
+              <div key={cert.title} className="sk-flip-wrap">
+                <a
+                  href={cert.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open certificate: ${cert.title}`}
+                  className="sk-flip block h-full p-6 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col justify-between transition-colors hover:bg-white/[0.06] hover:border-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-300"
+                  style={{ '--i': index } as React.CSSProperties}
+                >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="text-xs font-mono uppercase px-2.5 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">
                       {cert.issuer}
                     </span>
-                    <Award className="w-4 h-4 text-amber-400" />
+                    <span className="flex items-center gap-2 text-amber-400">
+                      <Award className="sk-draw w-4 h-4" />
+                      <ExternalLink className="w-3.5 h-3.5 text-white/50" />
+                    </span>
                   </div>
                   <h4 className="text-lg font-bold font-heading text-white mb-2">
                     {cert.title}
@@ -598,6 +694,7 @@ export function ResumeSections() {
                 <div className="pt-4 mt-4 border-t border-white/10 text-xs font-mono text-white/50">
                   {cert.badge}
                 </div>
+                </a>
               </div>
             ))}
           </div>
@@ -614,10 +711,6 @@ export function ResumeSections() {
       ======================================================== */}
       <section id="contact" className="scroll-mt-20 py-24 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto">
         <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-mono text-red-400 mb-3">
-            <Mail className="w-3.5 h-3.5" />
-            <span>Direct Outreach</span>
-          </div>
           <h2 className="text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white mb-3">
             Get in Touch
           </h2>

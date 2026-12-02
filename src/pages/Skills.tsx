@@ -1,6 +1,7 @@
+import { useRef, type CSSProperties } from 'react';
+import { useInView } from 'motion/react';
 import { Link } from 'react-router-dom';
 import {
-  Cpu,
   Database,
   ShieldCheck,
   Award,
@@ -28,8 +29,6 @@ const DATA_SKILLS = [
   { name: 'Microsoft Excel', detail: 'Formulas, pivot tables, and structured data handling' },
   { name: 'SQL', detail: 'Relational querying, schema normalization, and joins' },
   { name: 'Data Analytics', detail: 'Extracting actionable insights from complex datasets' },
-  { name: 'Exploratory Data Analysis (EDA)', detail: 'Distribution analysis, anomaly detection, and statistics' },
-  { name: 'ETL Pipelines', detail: 'Extract, transform, and load workflows for model training' },
   { name: 'Firebase', detail: 'NoSQL real-time collections and document management' },
   { name: 'MongoDB', detail: 'Document clustering, indexes, and aggregation pipelines' },
 ];
@@ -70,25 +69,45 @@ const CERTIFICATIONS = [
 ];
 
 export function Skills() {
+  const headerRef = useRef<HTMLDivElement>(null);
+  const technicalRef = useRef<HTMLElement>(null);
+  const dataRef = useRef<HTMLElement>(null);
+  const opsRef = useRef<HTMLElement>(null);
+  const certificationsRef = useRef<HTMLElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const headerInView = useInView(headerRef, { once: false, amount: 0.15 });
+  const technicalInView = useInView(technicalRef, { once: false, amount: 0.1 });
+  const dataInView = useInView(dataRef, { once: false, amount: 0.1 });
+  const opsInView = useInView(opsRef, { once: false, amount: 0.1 });
+  const certificationsInView = useInView(certificationsRef, { once: false, amount: 0.1 });
+  const ctaInView = useInView(ctaRef, { once: false, amount: 0.2 });
+
   return (
     <div className="min-h-screen bg-[#09090b] text-white pt-28 pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-mono text-red-400 mb-4">
-            <Cpu className="w-3.5 h-3.5" />
-            <span>Technical Capabilities</span>
+        <div ref={headerRef} data-in={headerInView} className="relative isolate overflow-hidden max-w-3xl mb-16">
+          <div className="sk-glow" aria-hidden="true" />
+          <div className="relative z-10">
+            <div className="mb-3">
+              <span className="sk-label text-xs font-mono uppercase font-semibold text-red-300">
+                Skills / Credentials
+              </span>
+              <span className="sk-label-line" aria-hidden="true" />
+            </div>
+            <div className="sk-mask">
+              <h1 className="sk-title text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight text-white mb-4">
+                Skills & Certifications
+              </h1>
+            </div>
+            <p className="sk-sub text-lg sm:text-xl text-white/70 leading-relaxed">
+              Technical toolkit spanning full-stack software development, data analytics, quality control, and verified credentials.
+            </p>
           </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight text-white mb-4">
-            Skills & Certifications
-          </h1>
-          <p className="text-lg sm:text-xl text-white/70 leading-relaxed">
-            Technical toolkit spanning full-stack software development, data analytics, quality control, and verified credentials.
-          </p>
         </div>
 
         {/* Section 1: Technical Understanding */}
-        <section className="mb-20">
+        <section ref={technicalRef} data-in={technicalInView} className="mb-20">
           <div className="mb-8">
             <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-2">
               Core Languages & Frameworks
@@ -99,10 +118,11 @@ export function Skills() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {TECHNICAL_SKILLS.map((tech) => (
+            {TECHNICAL_SKILLS.map((tech, index) => (
               <div
                 key={tech.name}
-                className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between"
+                className="sk-pop p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between"
+                style={{ '--i': index } as CSSProperties & { '--i': number }}
               >
                 <div>
                   <div className="text-xs font-mono text-red-400 mb-1">
@@ -121,7 +141,7 @@ export function Skills() {
         </section>
 
         {/* Section 2: Data and Productivity */}
-        <section className="mb-20">
+        <section ref={dataRef} data-in={dataInView} className="mb-20">
           <div className="mb-8">
             <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-2">
               Databases & Pipelines
@@ -132,13 +152,14 @@ export function Skills() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {DATA_SKILLS.map((item) => (
+            {DATA_SKILLS.map((item, index) => (
               <div
                 key={item.name}
-                className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-white/15 transition-all flex flex-col justify-between"
+                className="sk-rise p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-white/15 transition-all flex flex-col justify-between"
+                style={{ '--i': index } as CSSProperties & { '--i': number }}
               >
                 <div>
-                  <Database className="w-5 h-5 text-amber-400 mb-3" />
+                  <Database className="sk-draw w-5 h-5 text-amber-400 mb-3" />
                   <h3 className="text-lg font-bold font-heading text-white mb-1">
                     {item.name}
                   </h3>
@@ -152,7 +173,7 @@ export function Skills() {
         </section>
 
         {/* Section 3: Account Operations-Relevant Skills */}
-        <section className="mb-20">
+        <section ref={opsRef} data-in={opsInView} className="mb-20">
           <div className="mb-8">
             <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-2">
               Operations & Reliability
@@ -163,13 +184,14 @@ export function Skills() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {OPS_SKILLS.map((ops) => (
+            {OPS_SKILLS.map((ops, index) => (
               <div
                 key={ops.title}
-                className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col justify-between"
+                className="sk-rise p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col justify-between"
+                style={{ '--i': index } as CSSProperties & { '--i': number }}
               >
                 <div>
-                  <ShieldCheck className="w-5 h-5 text-emerald-400 mb-3" />
+                  <ShieldCheck className="sk-draw w-5 h-5 text-emerald-400 mb-3" />
                   <h3 className="text-base font-bold font-heading text-white mb-2">
                     {ops.title}
                   </h3>
@@ -183,7 +205,7 @@ export function Skills() {
         </section>
 
         {/* Section 4: Verified Certifications */}
-        <section className="mb-20">
+        <section ref={certificationsRef} data-in={certificationsInView} className="mb-20">
           <div className="mb-8">
             <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-2">
               Credentials
@@ -194,17 +216,18 @@ export function Skills() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {CERTIFICATIONS.map((cert) => (
-              <div
-                key={cert.title}
-                className="p-8 rounded-3xl bg-gradient-to-b from-white/[0.04] to-black border border-white/10 flex flex-col justify-between shadow-xl"
-              >
+            {CERTIFICATIONS.map((cert, index) => (
+              <div key={cert.title} className="sk-flip-wrap">
+                <div
+                  className="sk-flip h-full p-8 rounded-3xl bg-gradient-to-b from-white/[0.04] to-black border border-white/10 flex flex-col justify-between shadow-xl"
+                  style={{ '--i': index } as CSSProperties & { '--i': number }}
+                >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <span className="text-xs font-mono uppercase px-3 py-1 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">
                       {cert.issuer}
                     </span>
-                    <Award className="w-5 h-5 text-amber-400" />
+                    <Award className="sk-draw w-5 h-5 text-amber-400" />
                   </div>
 
                   <h3 className="text-xl font-bold font-heading text-white mb-3">
@@ -220,7 +243,8 @@ export function Skills() {
 
                 <div className="pt-6 mt-6 border-t border-white/10 flex items-center justify-between text-xs text-white/40 font-mono">
                   <span>Verified Credential</span>
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <CheckCircle2 className="sk-draw w-4 h-4 text-emerald-400" />
+                </div>
                 </div>
               </div>
             ))}
@@ -228,7 +252,7 @@ export function Skills() {
         </section>
 
         {/* CTA */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-red-950/20 via-black to-neutral-950 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div ref={ctaRef} data-in={ctaInView} className="sk-cta p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-red-950/20 via-black to-neutral-950 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
             <h3 className="text-2xl font-bold font-heading text-white mb-1">
               Looking for a dedicated software developer?

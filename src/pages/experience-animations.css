@@ -1,0 +1,291 @@
+:root {
+  --ex-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ex-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ex-glow {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 140%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 111, 97, 0.28), transparent 60%);
+  transform: translate(-50%, -60%) scale(0.3);
+  opacity: 0;
+  transition: transform 1.6s var(--ex-ease), opacity 1.6s var(--ex-ease);
+}
+
+[data-in="true"] > .ex-glow {
+  transform: translate(-50%, -45%) scale(1);
+  opacity: 1;
+}
+
+.ex-mask {
+  overflow: hidden;
+  padding-bottom: 0.12em;
+}
+
+.ex-title {
+  transform: translateY(110%);
+  filter: blur(8px);
+  transition: transform 1s var(--ex-ease), filter 1s var(--ex-ease);
+}
+
+[data-in="true"] .ex-title {
+  transform: none;
+  filter: none;
+}
+
+.ex-sub {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.9s var(--ex-ease) 0.25s, transform 0.9s var(--ex-ease) 0.25s;
+}
+
+[data-in="true"] .ex-sub {
+  opacity: 1;
+  transform: none;
+}
+
+.ex-card {
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(60px) scale(0.96);
+  transition: opacity 1s var(--ex-ease), transform 1.1s var(--ex-ease);
+}
+
+.ex-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 190, 170, 0.14) 50%, transparent 60%);
+  transform: translateX(-130%);
+}
+
+[data-in="true"].ex-card {
+  opacity: 1;
+  transform: none;
+}
+
+[data-in="true"].ex-card::before {
+  animation: ex-sweep 1.6s var(--ex-ease) 0.5s forwards;
+}
+
+@keyframes ex-sweep {
+  to {
+    transform: translateX(130%);
+  }
+}
+
+.ex-up {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s var(--ex-ease) calc(var(--d, 0) * 1ms), transform 0.8s var(--ex-ease) calc(var(--d, 0) * 1ms);
+}
+
+[data-in="true"] .ex-up {
+  opacity: 1;
+  transform: none;
+}
+
+.ex-pop {
+  display: inline-flex;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.5s ease calc(var(--d, 0) * 1ms), transform 0.7s var(--ex-spring) calc(var(--d, 0) * 1ms);
+}
+
+[data-in="true"] .ex-pop {
+  opacity: 1;
+  transform: none;
+}
+
+.ex-company {
+  transform: translateY(110%);
+  transition: transform 0.9s var(--ex-ease) 0.55s;
+}
+
+[data-in="true"] .ex-company {
+  transform: none;
+}
+
+.ex-role {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1s var(--ex-ease) 0.8s;
+}
+
+[data-in="true"] .ex-role {
+  clip-path: inset(0 0 0 0);
+}
+
+.ex-stat {
+  opacity: 0;
+  transform: translateX(60px) scale(0.92);
+  transition: opacity 0.9s var(--ex-ease) 0.7s, transform 1s var(--ex-spring) 0.7s;
+}
+
+[data-in="true"] .ex-stat {
+  opacity: 1;
+  transform: none;
+  animation: ex-pulse 1.6s ease 1.7s 1;
+}
+
+@keyframes ex-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+  }
+  40% {
+    box-shadow: 0 0 40px 4px rgba(74, 222, 128, 0.35);
+  }
+}
+
+.ex-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s var(--ex-ease) calc(var(--d, 0) * 1ms);
+}
+
+[data-in="true"] .ex-line {
+  transform: none;
+}
+
+.ex-label {
+  letter-spacing: 0.6em;
+  opacity: 0;
+  transition: letter-spacing 1s var(--ex-ease), opacity 0.7s var(--ex-ease);
+}
+
+[data-in="true"] .ex-label {
+  letter-spacing: 0.15em;
+  opacity: 1;
+}
+
+.ex-bullet {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.8s var(--ex-ease) calc(var(--i) * 160ms + 300ms), transform 0.8s var(--ex-ease) calc(var(--i) * 160ms + 300ms);
+}
+
+[data-in="true"] .ex-bullet {
+  opacity: 1;
+  transform: none;
+}
+
+.ex-draw circle,
+.ex-draw path {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+}
+
+[data-in="true"] .ex-draw circle {
+  animation: ex-draw 0.9s ease forwards;
+  animation-delay: calc(var(--i) * 160ms + 500ms);
+}
+
+[data-in="true"] .ex-draw path {
+  animation: ex-draw 0.6s ease forwards;
+  animation-delay: calc(var(--i) * 160ms + 1100ms);
+}
+
+@keyframes ex-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ex-chip {
+  display: inline-flex;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(18px) scale(0.7);
+  filter: blur(5px);
+  transition:
+    transform 0.7s var(--ex-spring) calc(var(--i) * 60ms + 250ms),
+    opacity 0.5s ease calc(var(--i) * 60ms + 250ms),
+    filter 0.6s ease calc(var(--i) * 60ms + 250ms),
+    background-color 0.25s,
+    border-color 0.25s;
+}
+
+.ex-chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.25) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+
+[data-in="true"] .ex-chip {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+[data-in="true"] .ex-chip::after {
+  animation: ex-sheen 0.9s ease forwards;
+  animation-delay: calc(var(--i) * 60ms + 700ms);
+}
+
+@keyframes ex-sheen {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+[data-in="true"] .ex-chip:hover {
+  transform: translateY(-3px) scale(1.04);
+  background-color: rgba(255, 111, 97, 0.16);
+  border-color: rgba(255, 111, 97, 0.6);
+  transition-delay: 0s;
+}
+
+[data-in="false"] .ex-up,
+[data-in="false"] .ex-pop,
+[data-in="false"] .ex-company,
+[data-in="false"] .ex-role,
+[data-in="false"] .ex-stat,
+[data-in="false"] .ex-line,
+[data-in="false"] .ex-bullet,
+[data-in="false"] .ex-chip {
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-glow,
+  .ex-title,
+  .ex-sub,
+  .ex-card,
+  .ex-card::before,
+  .ex-up,
+  .ex-pop,
+  .ex-company,
+  .ex-role,
+  .ex-stat,
+  .ex-line,
+  .ex-label,
+  .ex-bullet,
+  .ex-draw circle,
+  .ex-draw path,
+  .ex-chip,
+  .ex-chip::after {
+    transition: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .ex-label {
+    letter-spacing: 0.15em;
+  }
+}

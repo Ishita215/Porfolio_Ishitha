@@ -66,16 +66,10 @@ export function AmbientBackdrop({
   colorProgress: MotionValue<number>;
 }) {
   const opacity = useTransform(visibleProgress, [0.42, 0.65], [0, 1]);
-  const backgroundColor = useTransform(
-    colorProgress,
-    [0, 0.35, 0.72, 1],
-    ['#4a0710', '#2b050b', '#140509', '#09090b']
-  );
-
   return (
     <motion.div
       aria-hidden="true"
-      style={{ opacity, backgroundColor }}
+      style={{ opacity, backgroundColor: '#75140c' }}
       className="pointer-events-none fixed inset-0 z-[5] overflow-hidden"
     >
       <AmbientLayers scrollProgress={colorProgress} />

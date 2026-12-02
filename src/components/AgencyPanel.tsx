@@ -1,10 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { NavSection } from './Navbar';
-import type { PillIntent } from './Hero';
 
 export type PanelTopic =
-  | NavSection
-  | PillIntent
   | 'about'
   | 'experience'
   | 'projects'

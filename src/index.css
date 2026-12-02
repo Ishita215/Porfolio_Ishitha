@@ -3,23 +3,37 @@
 :root {
   --font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
   --font-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Arial, sans-serif;
+  --heading-gradient: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
 }
 
 body {
   font-family: var(--font-body);
   margin: 0;
   padding: 0;
-  background-color: #4a0710;
+  background-color: #000;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .portfolio-root {
-  background-color: #4a0710;
+  background-color: #000;
 }
 
 .font-heading {
   font-family: var(--font-heading);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  background-image: var(--heading-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 .project-stack-section {
@@ -35,7 +49,7 @@ body {
 
 .project-stack-heading {
   margin: 0 auto 1.25rem;
-  background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+  background-image: var(--heading-gradient);
   background-clip: text;
   color: transparent;
   font-family: var(--font-heading);

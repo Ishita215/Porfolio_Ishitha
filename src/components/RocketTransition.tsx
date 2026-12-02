@@ -51,16 +51,26 @@ const LIGHT_MOTES = [
 function AboutContent({ className = '' }: { className?: string }) {
   return (
     <div className={`w-full max-w-7xl mx-auto px-5 sm:px-8 md:px-12 ${className}`}>
-      <div className="max-w-3xl mb-6">
-        <h2 className="text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white">
-          About me
-        </h2>
-      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(16rem,0.8fr)] items-center gap-8 lg:gap-16">
+        <div className="w-full max-w-3xl">
+          <h2 className="text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white mb-6">
+            About me
+          </h2>
 
-      <div className="p-8 sm:p-10 rounded-3xl bg-white/[0.04] border border-white/15 shadow-[0_24px_80px_rgba(0,0,0,0.22)]">
-        <p className="text-white/85 leading-relaxed text-base sm:text-lg">
-          Computer Science undergraduate with hands-on experience in software development, AI training, code review, data processing, and quality control. Skilled in working with structured data, checking information for accuracy, developing and integrating REST APIs, and collaborating across technical projects. Brings strong written and verbal communication, analytical problem-solving, attention to detail, and a thorough approach to completing work. Interested in applying a technical foundation and an ownership mindset to client account operations, documentation, data accuracy, and stakeholder coordination.
-        </p>
+          <div className="p-6 sm:p-8 lg:p-9 rounded-3xl bg-white/4 border border-white/15 shadow-[0_24px_80px_rgba(0,0,0,0.22)]">
+            <p className="text-white/85 leading-relaxed text-base sm:text-lg">
+              Hi, I am Ishitha, a Computer Science undergraduate with hands-on experience in software development, AI training, code review, data processing, and quality control. Skilled in working with structured data, checking information for accuracy, developing and integrating REST APIs, and collaborating across technical projects. I bring strong written and verbal communication, analytical problem-solving, attention to detail, and a thorough approach to completing work. I am interested in applying a technical foundation and an ownership mindset to client account operations, documentation, data accuracy, and stakeholder coordination.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex justify-center lg:justify-end">
+          <img
+            src="/assets/ishitha-portrait.png"
+            alt="Ishitha speaking at a podium"
+            className="w-56 h-56 sm:w-72 sm:h-72 lg:w-88 lg:h-88 rounded-full border border-white/25 object-cover object-center shadow-[0_24px_80px_rgba(0,0,0,0.3)]"
+          />
+        </div>
       </div>
     </div>
   );
@@ -140,7 +150,7 @@ export function RocketTransition() {
       <section
         id="about"
         ref={containerRef}
-        className="relative z-10 scroll-mt-20 bg-[#4a0710] py-24 overflow-hidden"
+        className="relative z-10 scroll-mt-20 bg-[#75140c] py-24 overflow-hidden"
       >
         <AmbientLayers />
         <div className="relative z-10">
@@ -377,6 +387,11 @@ export function RocketTransition() {
         <motion.div
           style={{ scale: lightBloomScale, opacity: lightBloomOpacity }}
           className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[56vmax] h-[56vmax] rounded-full bg-[radial-gradient(circle,rgba(255,251,235,0.92)_0%,rgba(253,186,116,0.68)_24%,rgba(220,38,38,0.42)_52%,transparent_75%)] blur-2xl"
+        />
+
+        <motion.div
+          style={{ opacity: aboutOpacity }}
+          className="pointer-events-none absolute inset-0 z-10 bg-[#75140c]"
         />
 
         {/* About Me & Professional Summary Emerging In-Place Out of the Light */}

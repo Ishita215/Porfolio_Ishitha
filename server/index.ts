@@ -63,7 +63,7 @@ const PROFILE_DATA = {
     location: 'Chandigarh, India · Open for Remote Worldwide',
   },
   summary:
-    'Computer Science undergraduate with hands-on experience in software development, AI training, code review, data processing, and quality control. Skilled in working with structured data, checking information for accuracy, developing and integrating REST APIs, and collaborating across technical projects. Brings strong written and verbal communication, analytical problem-solving, attention to detail, and a thorough approach to completing work. Interested in applying a technical foundation and an ownership mindset to client account operations, documentation, data accuracy, and stakeholder coordination.',
+    'Hi, I am a computer Science undergraduate with hands-on experience in software development, AI training, code review, data processing, and quality control. Skilled in working with structured data, checking information for accuracy, developing and integrating REST APIs, and collaborating across technical projects. Brings strong written and verbal communication, analytical problem-solving, attention to detail, and a thorough approach to completing work. Interested in applying a technical foundation and an ownership mindset to client account operations, documentation, data accuracy, and stakeholder coordination.',
   metrics: [
     { label: 'AI Engagement Boost', value: '+80%', sub: 'Invisible Technologies deployment' },
     { label: 'Full-Stack Applications', value: '2+', sub: 'ANONYTALK & CHATTRIX' },
@@ -148,8 +148,6 @@ const SKILLS_DATA = {
     { name: 'Microsoft Excel', category: 'Analytics' },
     { name: 'SQL', category: 'Database' },
     { name: 'Data Analytics', category: 'Analytics' },
-    { name: 'Exploratory Data Analysis (EDA)', category: 'Analytics' },
-    { name: 'ETL Pipelines', category: 'Data Engineering' },
     { name: 'Firebase', category: 'Database' },
     { name: 'MongoDB', category: 'Database' },
   ],
