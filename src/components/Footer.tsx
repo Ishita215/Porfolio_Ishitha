@@ -11,12 +11,12 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative bg-transparent text-white border-t border-white/10 pt-16 pb-12 overflow-hidden">
+    <footer className="relative bg-transparent text-white border-t border-white/10 pt-12 pb-8 overflow-hidden">
       {/* Background glow accent */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-24 bg-red-600/10 blur-3xl pointer-events-none rounded-full" />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-8 border-b border-white/10">
           {/* Col 1 & 2: Brand & Bio */}
           <div className="lg:col-span-2 flex flex-col gap-4">
             <button
@@ -50,130 +50,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Col 3: Slide-down Navigation */}
-          <div>
-            <h4 className="text-xs uppercase font-mono tracking-widest text-white/50 mb-4 font-semibold">
-              Sections
-            </h4>
-            <ul className="space-y-2.5 text-sm text-white/70">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => scrollTo('top')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Start Page (Hero)
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => scrollTo('about')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  About & Education
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => scrollTo('experience')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Work Experience
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => scrollTo('projects')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Featured Projects
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => scrollTo('skills')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Skills & Certifications
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => scrollTo('leadership')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Leadership & Honors
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => scrollTo('contact')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Get in Touch
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 4: Featured Projects */}
-          <div>
-            <h4 className="text-xs uppercase font-mono tracking-widest text-white/50 mb-4 font-semibold">
-              Featured Work
-            </h4>
-            <ul className="space-y-3 text-sm">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => scrollTo('projects')}
-                  className="group block text-left cursor-pointer"
-                >
-                  <div className="text-white group-hover:text-red-400 transition-colors font-medium">
-                    ANONYTALK
-                  </div>
-                  <div className="text-xs text-white/50">
-                    Anonymous Communication Platform · React, Node, Firebase
-                  </div>
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => scrollTo('projects')}
-                  className="group block text-left cursor-pointer"
-                >
-                  <div className="text-white group-hover:text-red-400 transition-colors font-medium">
-                    CHATTRIX
-                  </div>
-                  <div className="text-xs text-white/50">
-                    Real-Time Chat Application · MERN Stack
-                  </div>
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => scrollTo('experience')}
-                  className="group block text-left cursor-pointer"
-                >
-                  <div className="text-white group-hover:text-red-400 transition-colors font-medium">
-                    Invisible Technologies
-                  </div>
-                  <div className="text-xs text-white/50">
-                    AI Trainer – Software Development · +80% Engagement
-                  </div>
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 5: Direct Contact */}
+          {/* Direct Contact */}
           <div>
             <h4 className="text-xs uppercase font-mono tracking-widest text-white/50 mb-4 font-semibold">
               Connect
@@ -201,7 +78,7 @@ export function Footer() {
 
             <div className="flex items-center gap-2.5 mt-5">
               <a
-                href="https://github.com"
+                href="https://github.com/Ishita215"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub Profile"
@@ -210,7 +87,7 @@ export function Footer() {
                 <Github className="w-4 h-4" />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/ishitha-v-62918228a/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn Profile"
@@ -231,7 +108,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
           <div>
             © {new Date().getFullYear()} V Shree Ishitha. All resume details presented in a single slide-down experience.
           </div>

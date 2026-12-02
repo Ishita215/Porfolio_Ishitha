@@ -291,9 +291,9 @@ export function ResumeSections() {
       {/* ========================================================
           1. CAREER INTRODUCTION & EDUCATION SECTION
       ======================================================== */}
-      <section className="pb-24 pt-4 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto">
+      <section className="pb-14 pt-4 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto">
 
-        <section aria-label="Career introduction" className="px-5 sm:px-8 md:px-12 pb-20 pt-10">
+        <section aria-label="Career introduction" className="px-5 sm:px-8 md:px-12 pb-12 pt-8">
           <div className="career-orbit-copy">
             <p className="text-2xl sm:text-3xl font-medium text-white leading-snug">
               Engineering thoughtful solutions to <span className="text-red-400">real-world problems.</span>
@@ -357,7 +357,7 @@ export function ResumeSections() {
         </section>
 
         {/* Education Timeline */}
-        <div className="mb-20">
+        <div className="mb-12">
           <div className="mb-6">
             <h2 className="text-2xl sm:text-3xl font-bold font-heading tracking-tight">
             Educational Background
@@ -420,13 +420,13 @@ export function ResumeSections() {
       {/* ========================================================
           2. EXPERIENCE SECTION (#experience)
       ======================================================== */}
-      <section id="experience" className="relative scroll-mt-20 py-24 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto overflow-hidden">
+      <section id="experience" className="relative scroll-mt-20 py-16 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto overflow-hidden">
         <div ref={experienceGlowReveal.ref} data-in={experienceGlowReveal.inView} className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="ex-glow" />
         </div>
 
         <div className="relative z-10">
-          <div ref={experienceHeaderReveal.ref} data-in={experienceHeaderReveal.inView} className="max-w-3xl mb-12">
+          <div ref={experienceHeaderReveal.ref} data-in={experienceHeaderReveal.inView} className="max-w-3xl mb-8">
             <div className="ex-mask">
               <h2 className="ex-title text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white mb-3">
                 Experience
@@ -476,12 +476,12 @@ export function ResumeSections() {
               </div>
             </div>
 
-            <div style={{ '--d': 900 } as React.CSSProperties} className="ex-line h-px bg-white/10 my-10" />
+            <div style={{ '--d': 900 } as React.CSSProperties} className="ex-line h-px bg-white/10 my-7" />
 
             <div className="ex-label text-xs font-mono uppercase font-semibold text-white/50 mb-6">
               Key Responsibilities &amp; Achievements
             </div>
-            <ul className="space-y-5">
+            <ul className="space-y-4">
               {[
                 'Wrote and reviewed Python, JavaScript, and C++ code for data processing and tool scripts, working carefully with technical requirements and structured information.',
                 'Applied quality-control checks to identify data inaccuracies and improve the reliability of model-training inputs.',
@@ -494,7 +494,7 @@ export function ResumeSections() {
               ))}
             </ul>
 
-            <div style={{ '--d': 1200 } as React.CSSProperties} className="ex-line h-px bg-white/10 my-10" />
+            <div style={{ '--d': 1200 } as React.CSSProperties} className="ex-line h-px bg-white/10 my-7" />
 
             <div className="ex-label text-xs font-mono uppercase font-semibold text-white/50 mb-5">
               Core Skills &amp; Tools
@@ -537,11 +537,11 @@ export function ResumeSections() {
       {/* ========================================================
           4. SKILLS & CERTIFICATIONS SECTION (#skills)
       ======================================================== */}
-      <section id="skills" className="scroll-mt-20 py-24 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto">
+      <section id="skills" className="scroll-mt-20 py-16 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto">
         <div
           ref={skillsHeaderReveal.ref}
           data-in={skillsHeaderReveal.inView}
-          className="relative isolate overflow-hidden max-w-3xl mb-12"
+          className="relative isolate overflow-hidden max-w-3xl mb-8"
         >
           <div className="sk-glow" aria-hidden="true" />
           <div className="relative z-10">
@@ -556,7 +556,7 @@ export function ResumeSections() {
           </div>
         </div>
 
-        <div ref={technicalSkillsReveal.ref} data-in={technicalSkillsReveal.inView} className="mb-14">
+        <div ref={technicalSkillsReveal.ref} data-in={technicalSkillsReveal.inView} className="mb-10">
           <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-4">
             Technical Understanding
           </div>
@@ -573,7 +573,7 @@ export function ResumeSections() {
           </div>
         </div>
 
-        <div ref={dataSkillsReveal.ref} data-in={dataSkillsReveal.inView} className="mb-14">
+        <div ref={dataSkillsReveal.ref} data-in={dataSkillsReveal.inView} className="mb-10">
           <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-4">
             Data and Productivity
           </div>
@@ -590,7 +590,7 @@ export function ResumeSections() {
           </div>
         </div>
 
-        <div ref={operationsSkillsReveal.ref} data-in={operationsSkillsReveal.inView} className="mb-16">
+        <div ref={operationsSkillsReveal.ref} data-in={operationsSkillsReveal.inView} className="mb-12">
           <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-4">
             Account Operations-Relevant Skills
           </div>
@@ -618,7 +618,7 @@ export function ResumeSections() {
         </div>
 
         {/* Relevant Coursework */}
-        <div ref={courseworkReveal.ref} data-in={courseworkReveal.inView} className="mb-16">
+        <div ref={courseworkReveal.ref} data-in={courseworkReveal.inView} className="mb-12">
           <div className="text-xs font-mono uppercase tracking-widest text-red-400 font-semibold mb-6">
             Relevant Coursework
           </div>
@@ -709,8 +709,8 @@ export function ResumeSections() {
       {/* ========================================================
           6. CONTACT SECTION (#contact)
       ======================================================== */}
-      <section id="contact" className="scroll-mt-20 py-24 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto">
-        <div className="max-w-3xl mb-12">
+      <section id="contact" className="scroll-mt-20 py-16 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto">
+        <div className="max-w-3xl mb-8">
           <h2 className="text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white mb-3">
             Get in Touch
           </h2>
@@ -719,7 +719,7 @@ export function ResumeSections() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
           {/* Left: Contact Info Cards */}
           <div className="lg:col-span-2 space-y-4">
             {/* Email Card */}
@@ -799,7 +799,7 @@ export function ResumeSections() {
               </div>
               <div className="flex gap-3">
                 <a
-                  href="https://github.com"
+                  href="https://github.com/Ishita215"
                   target="_blank"
                   rel="noreferrer"
                   className="flex-1 p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center gap-2 text-sm text-white hover:bg-white/10 transition-colors"
@@ -808,7 +808,7 @@ export function ResumeSections() {
                   <span>GitHub</span>
                 </a>
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/ishitha-v-62918228a/"
                   target="_blank"
                   rel="noreferrer"
                   className="flex-1 p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center gap-2 text-sm text-white hover:bg-white/10 transition-colors"

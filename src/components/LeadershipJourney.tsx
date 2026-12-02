@@ -156,9 +156,9 @@ export function LeadershipJourney() {
       <section
         id="leadership"
         ref={containerRef}
-        className="scroll-mt-20 py-24 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto"
+        className="scroll-mt-20 py-16 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto"
       >
-        <div className="max-w-3xl mb-12">
+        <div className="max-w-3xl mb-8">
           <h2 className="text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white mb-3">
             Leadership and Achievements
           </h2>
@@ -188,8 +188,8 @@ export function LeadershipJourney() {
       className="scroll-mt-20 md:h-[210vh] relative"
     >
       {/* Desktop Sticky Scroll-Triggered 3-Step Journey */}
-      <div className="hidden md:flex sticky top-0 min-h-screen flex-col justify-center py-24 px-8 md:px-12 max-w-7xl mx-auto">
-        <div className="max-w-3xl mb-10">
+      <div className="hidden md:flex sticky top-0 min-h-screen flex-col justify-center py-16 px-8 md:px-12 max-w-7xl mx-auto">
+        <div className="max-w-3xl mb-8">
           <h2 className="text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white mb-3">
             Leadership and Achievements
           </h2>
@@ -235,8 +235,8 @@ export function LeadershipJourney() {
       </div>
 
       {/* Mobile Vertical Journey Timeline */}
-      <div className="md:hidden py-24 px-5 sm:px-8 max-w-7xl mx-auto">
-        <div className="max-w-3xl mb-12">
+      <div className="md:hidden py-16 px-5 sm:px-8 max-w-7xl mx-auto">
+      <div className="max-w-3xl mb-8">
           <h2 className="text-3xl sm:text-5xl font-bold font-heading tracking-tight text-white mb-3">
             Leadership and Achievements
           </h2>

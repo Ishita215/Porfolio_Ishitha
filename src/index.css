@@ -40,7 +40,7 @@ h6 {
   position: relative;
   z-index: 10;
   margin-top: -2.5rem;
-  padding: 5rem 1.25rem 4rem;
+  padding: 3.5rem 1.25rem 2.5rem;
   border-radius: 2.5rem 2.5rem 0 0;
   background: transparent;
   color: #d7e2ea;
@@ -62,7 +62,7 @@ h6 {
 
 .project-stack-intro {
   max-width: 46rem;
-  margin: 0 auto 4rem;
+  margin: 0 auto 2.5rem;
   color: rgba(215, 226, 234, 0.66);
   font-size: 1rem;
   line-height: 1.7;
@@ -73,8 +73,8 @@ h6 {
   width: 100%;
   max-width: 75rem;
   margin: 0 auto;
-  padding-bottom: 24vh;
-  padding-bottom: 24svh;
+  padding-bottom: 12vh;
+  padding-bottom: 12svh;
 }
 
 .project-stack-card {
@@ -92,8 +92,8 @@ h6 {
 }
 
 .project-stack-spacer {
-  height: 90vh;
-  height: 90svh;
+  height: 60vh;
+  height: 60svh;
 }
 
 .project-stack-header {

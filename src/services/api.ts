@@ -77,8 +77,8 @@ export const FALLBACK_PROFILE: ProfileData = {
   contact: {
     email: 'vsishita215@gmail.com',
     phone: '+91 9390218260',
-    github: 'https://github.com',
-    linkedin: 'https://linkedin.com',
+    github: 'https://github.com/Ishita215',
+    linkedin: 'https://www.linkedin.com/in/ishitha-v-62918228a/',
     location: 'Chandigarh, India · Open for Remote Worldwide',
   },
   summary:

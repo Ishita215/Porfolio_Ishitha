@@ -211,7 +211,7 @@ export function Contact() {
               </div>
               <div className="flex gap-3">
                 <a
-                  href="https://github.com"
+                  href="https://github.com/Ishita215"
                   target="_blank"
                   rel="noreferrer"
                   className="flex-1 p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center gap-2 text-sm text-white hover:bg-white/10 transition-colors"
@@ -220,7 +220,7 @@ export function Contact() {
                   <span>GitHub</span>
                 </a>
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/ishitha-v-62918228a/"
                   target="_blank"
                   rel="noreferrer"
                   className="flex-1 p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center gap-2 text-sm text-white hover:bg-white/10 transition-colors"
