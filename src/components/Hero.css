@@ -1,0 +1,224 @@
+:root {
+  --hero-crimson: #9e0b16;
+  --hero-crimson-deep: #68040c;
+  --hero-accent: #ffd6d9;
+  --hero-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 35%, #b8111e 0%, var(--hero-crimson) 52%, var(--hero-crimson-deep) 100%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3.5rem clamp(1.5rem, 5vw, 4rem);
+}
+
+.hero__text-group {
+  max-width: 640px;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+  color: var(--hero-accent);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(14px);
+  filter: blur(5px);
+  animation: hero-fade-up 0.8s var(--hero-ease) 0.08s forwards;
+}
+
+.hero__eyebrow::before {
+  display: inline-block;
+  width: 0;
+  height: 1.5px;
+  background: var(--hero-accent);
+  content: "";
+  animation: hero-line-grow 0.65s var(--hero-ease) 0.35s forwards;
+}
+
+.hero__name {
+  margin: 0;
+  color: #fff;
+  background-image: none;
+  background-clip: border-box;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: #fff;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 4.4rem;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: 0;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  transform: translateY(30px) scale(0.98);
+  filter: blur(12px);
+  animation: hero-name-reveal 1.15s var(--hero-ease) 0.24s forwards;
+}
+
+.hero__divider {
+  width: 56px;
+  height: 2px;
+  margin: 1.15rem 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.1));
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: hero-divider-reveal 0.8s var(--hero-ease) 0.72s forwards;
+}
+
+.hero__roles {
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(5px);
+  animation: hero-fade-up 0.85s var(--hero-ease) 0.82s forwards;
+}
+
+.hero__role-rotator {
+  display: inline-grid;
+  height: 1.5em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.hero__role {
+  grid-area: 1 / 1;
+  color: #fff;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: transform 0.55s var(--hero-ease), opacity 0.45s ease;
+  white-space: nowrap;
+}
+
+.hero__role.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero__role.is-exit {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+.hero__roles-sub {
+  margin-top: 0.45rem;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.92rem;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: hero-fade-up 0.75s var(--hero-ease) 1.1s forwards;
+}
+
+@keyframes hero-fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes hero-name-reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes hero-line-grow {
+  to {
+    width: 28px;
+  }
+}
+
+@keyframes hero-divider-reveal {
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero__name {
+    font-size: 3.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: max(100svh, 620px);
+    align-items: flex-end;
+  }
+
+  .hero__content {
+    padding: 3.5rem 1.5rem 2.5rem;
+  }
+
+  .hero__name {
+    font-size: 3.1rem;
+  }
+
+  .hero__roles {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__name {
+    font-size: 2.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__eyebrow,
+  .hero__name,
+  .hero__roles,
+  .hero__roles-sub {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .hero__name {
+    clip-path: none;
+  }
+
+  .hero__eyebrow::before {
+    width: 28px;
+    animation: none;
+  }
+
+  .hero__divider {
+    transform: none;
+    animation: none;
+  }
+
+  .hero__role {
+    transition: none;
+  }
+}
