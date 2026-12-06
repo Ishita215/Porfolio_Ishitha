@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
@@ -12,42 +13,29 @@ const PORT = process.env.PORT || 5050;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/ishitha_portfolio';
 
 app.use(cors());
-app.use(express.json());
-
-// In-memory fallback message storage when MongoDB daemon is not running locally
-interface MessageItem {
-  id: string;
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-  createdAt: string;
-}
-
-const inMemoryMessages: MessageItem[] = [];
+app.use(express.json({ limit: '10kb' }));
 
 // Mongoose Contact Message Schema
 const messageSchema = new mongoose.Schema({
-  name: { type: String, required: true },
-  email: { type: String, required: true },
-  subject: { type: String, default: 'General Inquiry' },
-  message: { type: String, required: true },
+  name: { type: String, required: true, trim: true, maxlength: 100 },
+  email: { type: String, required: true, trim: true, lowercase: true, maxlength: 254 },
+  subject: { type: String, default: 'General Inquiry', trim: true, maxlength: 150 },
+  message: { type: String, required: true, trim: true, maxlength: 5000 },
   createdAt: { type: Date, default: Date.now },
 });
 
-let MessageModel: any = null;
-let isMongoConnected = false;
+const MessageModel = mongoose.model('Message', messageSchema);
 
-// Attempt MongoDB connection gracefully
 mongoose
-  .connect(MONGODB_URI, { serverSelectionTimeoutMS: 2000 })
+  .connect(MONGODB_URI, {
+    serverSelectionTimeoutMS: 10000,
+    ...(MONGODB_URI.startsWith('mongodb+srv://') ? { authSource: 'admin' } : {}),
+  })
   .then(() => {
-    isMongoConnected = true;
-    MessageModel = mongoose.model('Message', messageSchema);
     console.log('[MERN Server] Connected to MongoDB database successfully.');
   })
   .catch((err) => {
-    console.log('[MERN Server] MongoDB local instance not detected (using resilient memory store):', err.message);
+    console.error('[MERN Server] MongoDB connection failed:', err.message);
   });
 
 // Profile Data
@@ -232,10 +220,11 @@ const EDUCATION_DATA = [
 
 // REST API Endpoints
 app.get('/api/health', (_req, res) => {
+  const mongoConnected = mongoose.connection.readyState === 1;
   res.json({
-    status: 'online',
+    status: mongoConnected ? 'online' : 'degraded',
     stack: 'MERN (MongoDB, Express.js, React, Node.js)',
-    mongoConnected: isMongoConnected,
+    mongoConnected,
     timestamp: new Date().toISOString(),
   });
 });
@@ -266,9 +255,13 @@ app.get('/api/education', (_req, res) => {
 
 app.post('/api/contact', async (req, res) => {
   try {
-    const { name, email, subject, message } = req.body;
+    const { name, email, subject, message } = req.body ?? {};
+    const cleanName = typeof name === 'string' ? name.trim() : '';
+    const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+    const cleanSubject = typeof subject === 'string' ? subject.trim() : '';
+    const cleanMessage = typeof message === 'string' ? message.trim() : '';
 
-    if (!name || !email || !message) {
+    if (!cleanName || !cleanEmail || !cleanMessage) {
       return res.status(400).json({
         success: false,
         error: 'Please provide name, email, and message.',
@@ -276,37 +269,38 @@ app.post('/api/contact', async (req, res) => {
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email)) {
+    if (!emailPattern.test(cleanEmail)) {
       return res.status(400).json({
         success: false,
         error: 'Please provide a valid email address.',
       });
     }
 
-    // Save to MongoDB if available, otherwise save to in-memory store
-    if (isMongoConnected && MessageModel) {
-      const newMessage = new MessageModel({
-        name,
-        email,
-        subject: subject || 'General Inquiry',
-        message,
-      });
-      await newMessage.save();
-    } else {
-      inMemoryMessages.push({
-        id: Date.now().toString(),
-        name,
-        email,
-        subject: subject || 'General Inquiry',
-        message,
-        createdAt: new Date().toISOString(),
+    if (cleanName.length > 100 || cleanEmail.length > 254 || cleanSubject.length > 150 || cleanMessage.length > 5000) {
+      return res.status(400).json({
+        success: false,
+        error: 'Please keep your name under 100 characters, subject under 150, and message under 5000.',
       });
     }
 
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({
+        success: false,
+        error: 'Message storage is temporarily unavailable. Please try again later.',
+      });
+    }
+
+    const newMessage = new MessageModel({
+      name: cleanName,
+      email: cleanEmail,
+      subject: cleanSubject || 'General Inquiry',
+      message: cleanMessage,
+    });
+    await newMessage.save();
+
     return res.status(201).json({
       success: true,
-      message: `Thank you ${name}! Your message has been sent to Ishitha successfully.`,
-      storedIn: isMongoConnected ? 'MongoDB' : 'MemoryBuffer',
+      message: `Thank you ${cleanName}! Your message has been sent to Ishitha successfully.`,
     });
   } catch (error: any) {
     console.error('[MERN Server] Error saving contact message:', error);

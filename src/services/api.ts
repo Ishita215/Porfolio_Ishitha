@@ -317,7 +317,7 @@ export async function submitContactMessage(payload: {
   email: string;
   subject?: string;
   message: string;
-}): Promise<{ success: boolean; message: string; error?: string }> {
+}): Promise<{ success: true; message: string } | { success: false; error: string }> {
   try {
     const res = await fetch('/api/contact', {
       method: 'POST',
@@ -326,14 +326,13 @@ export async function submitContactMessage(payload: {
     });
     const json = await res.json();
     if (!res.ok) {
-      return { success: false, message: json.error || 'Failed to send message.' };
+      return { success: false, error: json.error || 'Failed to send message.' };
     }
     return { success: true, message: json.message || 'Message sent successfully!' };
-  } catch (err: any) {
-    // If backend is unreachable, gracefully simulate acceptance
+  } catch {
     return {
-      success: true,
-      message: `Thank you, ${payload.name}! Your message has been received. Ishitha will follow up at ${payload.email}.`,
+      success: false,
+      error: 'The message service is unavailable. Please try again or email directly.',
     };
   }
 }
