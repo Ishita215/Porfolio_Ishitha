@@ -1,120 +1,109 @@
-# ✨ Personal Portfolio — Ishitha Vemuri
+# ✦ Ishitha Vemuri | Developer Portfolio
 
-<p align="center">
-  <strong>Building ideas into experiences, one line of code at a time.</strong>
-</p>
+\<h3 align="center">
+&#x20; Turning ideas into interactive digital experiences.
+\</h3>
 
-<p align="center">
-  <a href="YOUR_PORTFOLIO_URL">🌐 Live Portfolio</a> •
-  <a href="https://www.linkedin.com/in/ishitha-v-62918228a/">LinkedIn</a> •
-  <a href="https://github.com/Ishita215">GitHub</a>
-</p>
+\<p align="center">
+&#x20; \<a href="YOUR_PORTFOLIO_URL">
+&#x20;   \<img src="[https://img.shields.io/badge/🌐\_LIVE_PORTFOLIO-Visit_Website-8B5CF6?style=for-the-badge](https://img.shields.io/badge/🌐_LIVE_PORTFOLIO-Visit_Website-8B5CF6?style=for-the-badge)" />
+&#x20; \</a>
+&#x20; \<a href="[https://www.linkedin.com/in/ishitha-v-62918228a/](https://www.linkedin.com/in/ishitha-v-62918228a/)">
+&#x20;   \<img src="[https://img.shields.io/badge/LINKEDIN-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white](https://img.shields.io/badge/LINKEDIN-Connect-0A66C2?style=for-the-badge\&logo=linkedin\&logoColor=white)" />
+&#x20; \</a>
+&#x20; \<a href="[https://github.com/Ishita215](https://github.com/Ishita215)">
+&#x20;   \<img src="[https://img.shields.io/badge/GITHUB-Follow-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GITHUB-Follow-181717?style=for-the-badge\&logo=github\&logoColor=white)" />
+&#x20; \</a>
+\</p>
 
 ---
 
-## 👩🏻‍💻 About
+## ◈ Overview
 
-Welcome to my personal portfolio!
+A personal developer portfolio built to showcase my journey in **Software Engineering, Full-Stack Development, and Artificial Intelligence**.
 
-I'm **Ishitha Vemuri**, a Computer Science Engineering student, aspiring Software Developer, and technology enthusiast passionate about creating meaningful digital experiences.
+More than just a collection of projects, this website represents my approach to engineering — combining functionality, thoughtful design, and creative problem-solving.
 
-This portfolio showcases my technical skills, projects, experiences, achievements, and continuous journey in technology.
+> "Code is where logic meets creativity."
 
-I enjoy building across the development stack, exploring AI-powered solutions, solving real-world problems, and transforming ideas into functional applications.
+---
 
-## 🚀 Features
+## ⚡ What You'll Find
 
-- **Modern UI/UX:** Clean, contemporary design with a focus on usability.
-- **Responsive Design:** Optimized for desktop, tablet, and mobile devices.
-- **Interactive Experience:** Smooth transitions, animations, and engaging interactions.
-- **About Me:** My background, interests, and journey.
-- **Technical Skills:** Technologies, frameworks, and tools.
-- **Featured Projects:** Selected development and AI/ML projects.
-- **Experience & Achievements:** Leadership, contributions, and accomplishments.
-- **Contact Section:** Connect and collaborate.
+| Section       | Description                                    |
+| :------------ | :--------------------------------------------- |
+| 👩‍💻 About   | My background, journey, and interests          |
+| ⚙️ Tech Stack | Technologies, tools, and frameworks            |
+| 🚀 Projects   | Selected development and AI/ML projects        |
+| 🏆 Experience | Leadership, achievements, and contributions    |
+| 📬 Contact    | Opportunities, collaborations, and connections |
 
-## 🛠️ Tech Stack
+---
 
-| Category | Technologies |
-|---|---|
-| Frontend | HTML5, CSS3, JavaScript |
-| Frameworks / Libraries | React.js (if applicable) |
-| Backend | Node.js, Express.js (if applicable) |
-| Database | MongoDB, MySQL, Firebase (if applicable) |
-| Tools | Git, GitHub, VS Code, Antigravity |
-| Deployment | Vercel |
+## 🧰 Technologies & Tools
 
-*Update this section to reflect the technologies actually used in this portfolio.*
+\<p align="center">   \<img src="[https://skillicons.dev/icons?i=html,css,js,react,nodejs,express,mongodb,mysql,git,github,vscode&perline=6](https://skillicons.dev/icons?i=html,css,js,react,nodejs,express,mongodb,mysql,git,github,vscode\&perline=6)" /> \</p>
 
-## 📂 Project Structure
+\<p align="center">   \<sub>Technologies displayed are representative of my development toolkit; the portfolio's actual implementation may use a subset.\</sub> \</p>
 
-```text
-portfolio/
-├── public/
-│   ├── images/
-│   └── assets/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   ├── styles/
-│   └── assets/
-├── index.html
-├── package.json
-└── README.md
-```
+---
 
-*Illustrative structure; adapt it to the actual repository.*
+## 🚀 Featured Projects
 
-## 💡 Featured Projects
+\<table>   \<tr>     \<td width="50%">       \<h3>✦ InterviewIQ\</h3>       AI-powered interview preparation platform designed to help candidates prepare for technical interviews.     \</td>     \<td width="50%">       \<h3>✦ NutriPulse\</h3>       An AI/ML-powered predictive intelligence project focused on data-driven insights.     \</td>   \</tr>   \<tr>     \<td width="50%">       \<h3>✦ AnonyTalk\</h3>       An anonymous communication platform built around interactive and accessible user experiences.     \</td>     \<td width="50%">       \<h3>✦ SQLGenie\</h3>       An intelligent SQL assistant exploring LLM-powered workflows and database interactions.     \</td>   \</tr> \</table>
 
-- **InterviewIQ** — AI-powered interview preparation platform.
-- **NutriPulse** — AI/ML-powered predictive intelligence project.
-- **AnonyTalk** — Anonymous communication platform.
-- **SQLGenie** — Intelligent SQL assistant powered by LLM workflows.
+---
 
-Explore my portfolio to learn more about these projects and their implementations.
+## ✨ Design Philosophy
 
-## ⚙️ Run Locally
+- **Simplicity:** Clean interfaces without unnecessary complexity.
+- **Functionality:** Every interaction should serve a purpose.
+- **Responsiveness:** Consistent experiences across devices.
+- **Performance:** Lightweight and efficient implementation.
+- **Creativity:** Bringing personality into technical experiences.
+
+---
+
+## 💻 Run Locally
 
 ```bash
 # Clone the repository
 git clone YOUR_REPOSITORY_URL
 
-# Navigate to the project
+# Navigate to the project directory
 cd portfolio
 
-# Install dependencies (if applicable)
+# Install dependencies, if applicable
 npm install
 
-# Start the development server (if applicable)
+# Start the development server, if applicable
 npm run dev
 ```
 
-For a plain HTML/CSS/JavaScript implementation, serve the project folder using a local development server.
-
-## 🎯 Areas of Interest
-
-- Full-Stack Software Development
-- Frontend Engineering & UI/UX
-- Artificial Intelligence & Machine Learning
-- Generative AI & LLM Applications
-- Data Structures & Problem Solving
-- Building scalable, user-focused applications
-
-## 🤝 Let's Connect
-
-I'm always excited to connect with developers, collaborate on innovative ideas, and explore opportunities in technology.
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/ishitha-v-62918228a/">LinkedIn</a> •
-  <a href="https://github.com/Ishita215">GitHub</a> •
-  <a href="YOUR_PORTFOLIO_URL">Portfolio</a>
-</p>
+For a plain HTML, CSS, and JavaScript implementation, serve the project folder using a local development server.
 
 ---
 
-<p align="center">
-  <strong>Designed with curiosity. Built with code. Driven by creativity. 🚀</strong>
-  <br/>
-  © 2026 Ishitha Vemuri. All rights reserved.
-</p>
+## 🌐 Find Me Around the Web
+
+\<p align="center">
+&#x20; \<a href="[https://www.linkedin.com/in/ishitha-v-62918228a/](https://www.linkedin.com/in/ishitha-v-62918228a/)">
+&#x20;   \<img src="[https://img.shields.io/badge/LinkedIn-Ishitha_Vemuri-0A66C2?style=flat-square&logo=linkedin](https://img.shields.io/badge/LinkedIn-Ishitha_Vemuri-0A66C2?style=flat-square\&logo=linkedin)" />
+&#x20; \</a>
+&#x20; \&nbsp;
+&#x20; \<a href="[https://github.com/Ishita215](https://github.com/Ishita215)">
+&#x20;   \<img src="[https://img.shields.io/badge/GitHub-Ishita215-181717?style=flat-square&logo=github](https://img.shields.io/badge/GitHub-Ishita215-181717?style=flat-square\&logo=github)" />
+&#x20; \</a>
+\</p>
+
+\<p align="center">
+&#x20; \<b>Have an interesting idea or opportunity? Let's build something meaningful.\</b>
+\</p>
+
+---
+
+\<p align="center">
+&#x20; \<sub>Designed & developed with curiosity, creativity, and lots of code.\</sub>
+&#x20; \<br/>
+&#x20; © 2026 Ishitha Vemuri
+\</p>
