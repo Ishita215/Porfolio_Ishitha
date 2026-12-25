@@ -1,109 +1,126 @@
-# ✦ Ishitha Vemuri | Developer Portfolio
+<div align="center">
 
-\<h3 align="center">
-&#x20; Turning ideas into interactive digital experiences.
-\</h3>
+# V Shree Ishitha | Portfolio
 
-\<p align="center">
-&#x20; \<a href="YOUR_PORTFOLIO_URL">
-&#x20;   \<img src="[https://img.shields.io/badge/🌐\_LIVE_PORTFOLIO-Visit_Website-8B5CF6?style=for-the-badge](https://img.shields.io/badge/🌐_LIVE_PORTFOLIO-Visit_Website-8B5CF6?style=for-the-badge)" />
-&#x20; \</a>
-&#x20; \<a href="[https://www.linkedin.com/in/ishitha-v-62918228a/](https://www.linkedin.com/in/ishitha-v-62918228a/)">
-&#x20;   \<img src="[https://img.shields.io/badge/LINKEDIN-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white](https://img.shields.io/badge/LINKEDIN-Connect-0A66C2?style=for-the-badge\&logo=linkedin\&logoColor=white)" />
-&#x20; \</a>
-&#x20; \<a href="[https://github.com/Ishita215](https://github.com/Ishita215)">
-&#x20;   \<img src="[https://img.shields.io/badge/GITHUB-Follow-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GITHUB-Follow-181717?style=for-the-badge\&logo=github\&logoColor=white)" />
-&#x20; \</a>
-\</p>
+**Software Developer · AI Trainer · Computer Science Undergraduate**
 
----
+A scroll-driven, animated portfolio built with React, TypeScript and Express.
 
-## ◈ Overview
+[![Live Site](https://img.shields.io/badge/Live_Site-Visit-E11D48?style=for-the-badge&logo=vercel&logoColor=white)](https://porfolio-ishitha.vercel.app/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/ishitha-v-62918228a/)
+[![Email](https://img.shields.io/badge/Email-Say_Hi-F97316?style=for-the-badge&logo=gmail&logoColor=white)](mailto:vsishita215@gmail.com)
 
-A personal developer portfolio built to showcase my journey in **Software Engineering, Full-Stack Development, and Artificial Intelligence**.
+![React](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite_8-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_4-06B6D4?logo=tailwindcss&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
 
-More than just a collection of projects, this website represents my approach to engineering — combining functionality, thoughtful design, and creative problem-solving.
+</div>
 
-> "Code is where logic meets creativity."
+## About
 
----
+This is my personal portfolio: one continuous page covering my education, experience, projects, skills and leadership work. A rocket launch, driven by your scroll, carries you from the intro into the rest of the page.
 
-## ⚡ What You'll Find
+## Features
 
-| Section       | Description                                    |
-| :------------ | :--------------------------------------------- |
-| 👩‍💻 About   | My background, journey, and interests          |
-| ⚙️ Tech Stack | Technologies, tools, and frameworks            |
-| 🚀 Projects   | Selected development and AI/ML projects        |
-| 🏆 Experience | Leadership, achievements, and contributions    |
-| 📬 Contact    | Opportunities, collaborations, and connections |
+- **Video hero** with rotating role titles
+- **Scroll-driven rocket transition** from the hero into the About section
+- **Stacked project cards** that scale and layer as you scroll
+- **Leadership journey** presented in three animated stages
+- **Viewable certificates** that open from the Skills section
+- **Contact form** backed by an Express API with input validation and MongoDB storage
+- **Reduced-motion support** for visitors who turn animations off
 
----
+## Featured Projects
 
-## 🧰 Technologies & Tools
+| Project | What it is |
+| :-- | :-- |
+| <img src="public/assets/probex.png" width="320" alt="ProbeX homepage"><br>**[ProbeX](https://github.com/Ishita215/ProbeX)** | AI interview prep platform that trains you to explain AI out loud for FDE, AI/ML and evals roles |
+| <img src="public/assets/image-1796149790620.png" width="320" alt="AnonyTalk homepage"><br>**[AnonyTalk](https://github.com/Ishita215/Anony-Talk-)** | Safe, anonymous space for sharing emotions and finding mental health support |
+| <img src="public/assets/image-1796149869561.png" width="320" alt="Glawbit homepage"><br>**[Glawbit](https://github.com/Ishita215/Glawbit)** | Audit and calibration engine for data scientist job descriptions |
+| <img src="public/assets/image-1796150351229.png" width="320" alt="Aroma Roots homepage"><br>**[Aroma Roots](https://github.com/Ishita215/Aroma-Roots)** | Storefront for spices and herbs |
 
-\<p align="center">   \<img src="[https://skillicons.dev/icons?i=html,css,js,react,nodejs,express,mongodb,mysql,git,github,vscode&perline=6](https://skillicons.dev/icons?i=html,css,js,react,nodejs,express,mongodb,mysql,git,github,vscode\&perline=6)" /> \</p>
+## Tech Stack
 
-\<p align="center">   \<sub>Technologies displayed are representative of my development toolkit; the portfolio's actual implementation may use a subset.\</sub> \</p>
+| Layer | Tools |
+| :-- | :-- |
+| Frontend | React 19, TypeScript, Vite 8, Tailwind CSS 4 |
+| Animation | Motion, CSS animations |
+| Icons | Lucide React |
+| Backend | Node.js, Express |
+| Database | MongoDB with Mongoose |
+| Hosting | Vercel (frontend) |
 
----
+## Getting Started
 
-## 🚀 Featured Projects
-
-\<table>   \<tr>     \<td width="50%">       \<h3>✦ InterviewIQ\</h3>       AI-powered interview preparation platform designed to help candidates prepare for technical interviews.     \</td>     \<td width="50%">       \<h3>✦ NutriPulse\</h3>       An AI/ML-powered predictive intelligence project focused on data-driven insights.     \</td>   \</tr>   \<tr>     \<td width="50%">       \<h3>✦ AnonyTalk\</h3>       An anonymous communication platform built around interactive and accessible user experiences.     \</td>     \<td width="50%">       \<h3>✦ SQLGenie\</h3>       An intelligent SQL assistant exploring LLM-powered workflows and database interactions.     \</td>   \</tr> \</table>
-
----
-
-## ✨ Design Philosophy
-
-- **Simplicity:** Clean interfaces without unnecessary complexity.
-- **Functionality:** Every interaction should serve a purpose.
-- **Responsiveness:** Consistent experiences across devices.
-- **Performance:** Lightweight and efficient implementation.
-- **Creativity:** Bringing personality into technical experiences.
-
----
-
-## 💻 Run Locally
+You need [Node.js](https://nodejs.org/) 22.12 or newer. MongoDB is only needed to store contact form messages; the rest of the site runs without it.
 
 ```bash
-# Clone the repository
-git clone YOUR_REPOSITORY_URL
-
-# Navigate to the project directory
-cd portfolio
-
-# Install dependencies, if applicable
+git clone https://github.com/Ishita215/Porfolio_Ishitha.git
+cd Porfolio_Ishitha
 npm install
-
-# Start the development server, if applicable
+cp .env.example .env
 npm run dev
 ```
 
-For a plain HTML, CSS, and JavaScript implementation, serve the project folder using a local development server.
+The site opens at `http://localhost:3000` and the API runs at `http://localhost:5050`.
 
----
+### Environment variables
 
-## 🌐 Find Me Around the Web
+| Variable | Required | Purpose |
+| :-- | :-- | :-- |
+| `MONGODB_URI` | For the contact form | MongoDB connection string. Defaults to a local `ishitha_portfolio` database |
+| `PORT` | No | API port. Defaults to `5050`; if you change it, update the proxy in `vite.config.ts` |
 
-\<p align="center">
-&#x20; \<a href="[https://www.linkedin.com/in/ishitha-v-62918228a/](https://www.linkedin.com/in/ishitha-v-62918228a/)">
-&#x20;   \<img src="[https://img.shields.io/badge/LinkedIn-Ishitha_Vemuri-0A66C2?style=flat-square&logo=linkedin](https://img.shields.io/badge/LinkedIn-Ishitha_Vemuri-0A66C2?style=flat-square\&logo=linkedin)" />
-&#x20; \</a>
-&#x20; \&nbsp;
-&#x20; \<a href="[https://github.com/Ishita215](https://github.com/Ishita215)">
-&#x20;   \<img src="[https://img.shields.io/badge/GitHub-Ishita215-181717?style=flat-square&logo=github](https://img.shields.io/badge/GitHub-Ishita215-181717?style=flat-square\&logo=github)" />
-&#x20; \</a>
-\</p>
+### Scripts
 
-\<p align="center">
-&#x20; \<b>Have an interesting idea or opportunity? Let's build something meaningful.\</b>
-\</p>
+| Command | What it does |
+| :-- | :-- |
+| `npm run dev` | Starts the frontend and API together |
+| `npm run server` | Starts only the API, which also serves `dist/` once built |
+| `npm run build` | Builds the frontend into `dist/` |
+| `npm run preview` | Previews the production build (frontend only) |
+| `npm run lint` | Type-checks the project |
 
----
+## API
 
-\<p align="center">
-&#x20; \<sub>Designed & developed with curiosity, creativity, and lots of code.\</sub>
-&#x20; \<br/>
-&#x20; © 2026 Ishitha Vemuri
-\</p>
+| Method | Endpoint | Description |
+| :-- | :-- | :-- |
+| `GET` | `/api/health` | Server and database status |
+| `GET` | `/api/profile` | Profile summary |
+| `GET` | `/api/experience` | Work experience |
+| `GET` | `/api/projects` | Projects |
+| `GET` | `/api/skills` | Skills and certifications |
+| `GET` | `/api/leadership` | Leadership roles and achievements |
+| `GET` | `/api/education` | Education |
+| `POST` | `/api/contact` | Validates and saves a contact message |
+
+## Project Structure
+
+```text
+├── public/assets/     # Images, videos and certificates
+├── server/index.ts    # Express API and MongoDB model
+├── src/
+│   ├── components/    # Hero, rocket transition, resume sections, footer
+│   ├── hooks/         # Reusable React hooks
+│   ├── pages/         # Page-level views and section animations
+│   ├── services/      # API client and fallback data
+│   └── App.tsx        # Page layout
+└── vite.config.ts     # Build config and API proxy
+```
+
+## Contact
+
+I'm open to software engineering and AI roles.
+
+- Email: [vsishita215@gmail.com](mailto:vsishita215@gmail.com)
+- LinkedIn: [ishitha-v-62918228a](https://www.linkedin.com/in/ishitha-v-62918228a/)
+- GitHub: [@Ishita215](https://github.com/Ishita215)
+
+<div align="center">
+
+© 2026 V Shree Ishitha
+
+</div>
