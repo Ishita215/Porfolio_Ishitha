@@ -43,8 +43,16 @@ const TECHNOLOGIES = [
 const ORBIT_MARKS = ['JS', 'C++', 'API', 'DB', 'Py', 'Git'];
 const FEATURED_PROJECTS = [
   {
-    id: 'anonytalk',
+    id: 'probex',
     number: '01',
+    title: 'ProbeX',
+    description: 'AI interview prep platform that trains you to explain AI out loud for FDE, AI/ML, and evals roles.',
+    image: '/assets/probex.png',
+    imageAlt: 'ProbeX AI interview preparation platform homepage',
+  },
+  {
+    id: 'anonytalk',
+    number: '02',
     title: 'AnonyTalk',
     description: 'An anonymous healing website for mental health.',
     image: '/assets/image-1796149790620.png',
@@ -52,7 +60,7 @@ const FEATURED_PROJECTS = [
   },
   {
     id: 'glawbit',
-    number: '02',
+    number: '03',
     title: 'Glawbit',
     description: 'Data Scientist Job Description Audit & Calibration Engine.',
     image: '/assets/image-1796149869561.png',
@@ -60,7 +68,7 @@ const FEATURED_PROJECTS = [
   },
   {
     id: 'aroma-roots',
-    number: '03',
+    number: '04',
     title: 'Aroma Roots',
     description: 'The Aroma of real roots.',
     image: '/assets/image-1796150351229.png',
