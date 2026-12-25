@@ -1,0 +1,120 @@
+# ✨ Personal Portfolio — Ishitha Vemuri
+
+<p align="center">
+  <strong>Building ideas into experiences, one line of code at a time.</strong>
+</p>
+
+<p align="center">
+  <a href="YOUR_PORTFOLIO_URL">🌐 Live Portfolio</a> •
+  <a href="https://www.linkedin.com/in/ishitha-v-62918228a/">LinkedIn</a> •
+  <a href="https://github.com/Ishita215">GitHub</a>
+</p>
+
+---
+
+## 👩🏻‍💻 About
+
+Welcome to my personal portfolio!
+
+I'm **Ishitha Vemuri**, a Computer Science Engineering student, aspiring Software Developer, and technology enthusiast passionate about creating meaningful digital experiences.
+
+This portfolio showcases my technical skills, projects, experiences, achievements, and continuous journey in technology.
+
+I enjoy building across the development stack, exploring AI-powered solutions, solving real-world problems, and transforming ideas into functional applications.
+
+## 🚀 Features
+
+- **Modern UI/UX:** Clean, contemporary design with a focus on usability.
+- **Responsive Design:** Optimized for desktop, tablet, and mobile devices.
+- **Interactive Experience:** Smooth transitions, animations, and engaging interactions.
+- **About Me:** My background, interests, and journey.
+- **Technical Skills:** Technologies, frameworks, and tools.
+- **Featured Projects:** Selected development and AI/ML projects.
+- **Experience & Achievements:** Leadership, contributions, and accomplishments.
+- **Contact Section:** Connect and collaborate.
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Frameworks / Libraries | React.js (if applicable) |
+| Backend | Node.js, Express.js (if applicable) |
+| Database | MongoDB, MySQL, Firebase (if applicable) |
+| Tools | Git, GitHub, VS Code, Antigravity |
+| Deployment | Vercel |
+
+*Update this section to reflect the technologies actually used in this portfolio.*
+
+## 📂 Project Structure
+
+```text
+portfolio/
+├── public/
+│   ├── images/
+│   └── assets/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── styles/
+│   └── assets/
+├── index.html
+├── package.json
+└── README.md
+```
+
+*Illustrative structure; adapt it to the actual repository.*
+
+## 💡 Featured Projects
+
+- **InterviewIQ** — AI-powered interview preparation platform.
+- **NutriPulse** — AI/ML-powered predictive intelligence project.
+- **AnonyTalk** — Anonymous communication platform.
+- **SQLGenie** — Intelligent SQL assistant powered by LLM workflows.
+
+Explore my portfolio to learn more about these projects and their implementations.
+
+## ⚙️ Run Locally
+
+```bash
+# Clone the repository
+git clone YOUR_REPOSITORY_URL
+
+# Navigate to the project
+cd portfolio
+
+# Install dependencies (if applicable)
+npm install
+
+# Start the development server (if applicable)
+npm run dev
+```
+
+For a plain HTML/CSS/JavaScript implementation, serve the project folder using a local development server.
+
+## 🎯 Areas of Interest
+
+- Full-Stack Software Development
+- Frontend Engineering & UI/UX
+- Artificial Intelligence & Machine Learning
+- Generative AI & LLM Applications
+- Data Structures & Problem Solving
+- Building scalable, user-focused applications
+
+## 🤝 Let's Connect
+
+I'm always excited to connect with developers, collaborate on innovative ideas, and explore opportunities in technology.
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/ishitha-v-62918228a/">LinkedIn</a> •
+  <a href="https://github.com/Ishita215">GitHub</a> •
+  <a href="YOUR_PORTFOLIO_URL">Portfolio</a>
+</p>
+
+---
+
+<p align="center">
+  <strong>Designed with curiosity. Built with code. Driven by creativity. 🚀</strong>
+  <br/>
+  © 2026 Ishitha Vemuri. All rights reserved.
+</p>
